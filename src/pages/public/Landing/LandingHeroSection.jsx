@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { FloatingOrbs } from '../../../components/marketing/Showcase.jsx';
 import { Button } from '../../../components/ui/Button/Button.jsx';
 import { Chip } from '../../../components/ui/Chip/Chip.jsx';
 import { useI18n } from '../../../i18n/I18nContext.jsx';
@@ -126,9 +125,7 @@ export function LandingHeroSection() {
       </div>
 
       <div className="landing-hero__visual">
-        <FloatingOrbs className="landing-hero__orbs">
-          <AnimatedComplaintCard />
-        </FloatingOrbs>
+        <AnimatedComplaintCard />
       </div>
     </section>
   );
