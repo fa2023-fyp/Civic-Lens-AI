@@ -23,7 +23,7 @@
 19. [x] Item 19
 20. [x] Item 20
 21. [x] Item 21
-22. [ ] Item 22
+22. [x] Item 22
 23. [ ] Item 23
 24. [ ] Item 24
 25. [ ] Item 25
