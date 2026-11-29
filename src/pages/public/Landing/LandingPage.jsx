@@ -29,8 +29,6 @@ export default function LandingPage() {
               body={t('landing.closingCta.body')}
               primaryLabel={t('landing.closingCta.submit')}
               primaryHref="/citizen/complaints/new"
-              secondaryLabel={t('landing.closingCta.features')}
-              secondaryHref="/features"
             />
           </Reveal>
         </div>

@@ -18,7 +18,7 @@
 14. [x] Item 14
 15. [x] Item 15
 16. [x] Item 16
-17. [ ] Item 17
+17. [x] Item 17
 18. [ ] Item 18
 19. [ ] Item 19
 20. [ ] Item 20

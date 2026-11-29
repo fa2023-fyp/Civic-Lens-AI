@@ -40,7 +40,7 @@ export function LandingExploreSection() {
         <div className="landing-explore-grid">
           {destinations.map((destination, index) => (
             <Reveal key={destination.to} delay={index * 80}>
-              <Link to={destination.to} className="landing-explore-card">
+              <Link to={destination.to} className="landing-explore-card hover-lift hover-arrow">
                 <span className="landing-explore-card__icon" aria-hidden="true">
                   <Icon name={destination.icon} size={24} />
                 </span>

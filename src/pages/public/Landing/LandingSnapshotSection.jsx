@@ -61,7 +61,7 @@ export function LandingSnapshotSection() {
               ))
             : stats.map((metric) => (
                 <div key={metric.key} className="landing-snapshot-card">
-                  <span className="demo-badge">{t('landing.common.demoData')}</span>
+                  <span className="demo-badge demo-badge--small">{t('landing.common.demoData')}</span>
                   <strong className="landing-snapshot-card__value">
                     <AnimatedNumber value={metric.value} suffix={metric.suffix ?? ''} />
                   </strong>

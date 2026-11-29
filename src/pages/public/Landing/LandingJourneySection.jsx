@@ -18,7 +18,7 @@ export function LandingJourneySection() {
       aria-labelledby="landing-journey-title"
     >
       <div className="landing-section__inner">
-        <div className="landing-section__heading landing-section__heading--centered">
+        <div className="landing-section__heading">
           <p className="landing-section__kicker">{t('landing.journey.kicker')}</p>
           <h2 id="landing-journey-title">{t('landing.journey.title')}</h2>
         </div>
