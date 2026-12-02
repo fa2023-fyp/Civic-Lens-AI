@@ -210,15 +210,10 @@ export default function CitizenComplaintDetailPage() {
       ) : null}
 
       {relatedCount > 0 ? (
-        <InlineAlert
-          tone="info"
-          title={t('citizenDetail.relatedTitle', { count: formatNumber(relatedCount) })}
-        >
-          <div className="citizen-detail__related">
-            <span>{t('citizenDetail.relatedBody')}</span>
-            {complaint.isSynthetic ? <DemoDataBadge>{t('preview.demoBadge')}</DemoDataBadge> : null}
-          </div>
-        </InlineAlert>
+        <p className="citizen-detail__related-note">
+          {t('citizenDetail.relatedBody', { count: formatNumber(relatedCount) })}
+          {complaint.isSynthetic ? <DemoDataBadge>{t('preview.demoBadge')}</DemoDataBadge> : null}
+        </p>
       ) : null}
 
       <ComplaintText
@@ -227,109 +222,130 @@ export default function CitizenComplaintDetailPage() {
       />
 
       <div className="citizen-detail__grid">
-        <Card className="citizen-detail__info-card">
-          <div className="citizen-detail__kv">
-            <span className="citizen-detail__kv-label">{t('citizenDetail.departmentLabel')}</span>
-            <strong>{departmentName || t('citizenDetail.departmentPending')}</strong>
-          </div>
-          <div className="citizen-detail__kv">
-            <span className="citizen-detail__kv-label">{t('citizenDetail.localityLabel')}</span>
-            <div className="citizen-detail__locality">
-              <strong dir="auto">{complaint.locality || complaint.location?.locality || '—'}</strong>
-              {complaint.location?.approximate ? (
-                <Badge tone="warning">{t('citizenDetail.approximateBadge')}</Badge>
-              ) : null}
+        <div className="citizen-detail__main">
+          <Card className="citizen-detail__info-card">
+            <div className="citizen-detail__kv">
+              <span className="citizen-detail__kv-label">{t('citizenDetail.departmentLabel')}</span>
+              <strong>{departmentName || t('citizenDetail.departmentPending')}</strong>
             </div>
-          </div>
-        </Card>
+            <div className="citizen-detail__kv">
+              <span className="citizen-detail__kv-label">{t('citizenDetail.localityLabel')}</span>
+              <div className="citizen-detail__locality">
+                <strong dir="auto">{complaint.locality || complaint.location?.locality || '—'}</strong>
+                {complaint.location?.approximate ? (
+                  <Badge tone="warning">{t('citizenDetail.approximateBadge')}</Badge>
+                ) : null}
+              </div>
+            </div>
+          </Card>
 
-        <Card className="citizen-detail__map-card">
-          <h2 className="citizen-detail__section-title">{t('citizenDetail.mapTitle')}</h2>
-          {hasCoords ? (
-            <Suspense fallback={<Skeleton height="12rem" />}>
-              <LeafletMapPane
-                lat={complaint.location.lat}
-                lng={complaint.location.lng}
-                ariaLabel={t('citizenDetail.mapTitle')}
+          <Card className="citizen-detail__map-card">
+            <h2 className="citizen-detail__section-title">{t('citizenDetail.mapTitle')}</h2>
+            {hasCoords ? (
+              <Suspense fallback={<Skeleton height="12rem" />}>
+                <LeafletMapPane
+                  lat={complaint.location.lat}
+                  lng={complaint.location.lng}
+                  ariaLabel={t('citizenDetail.mapTitle')}
+                />
+              </Suspense>
+            ) : (
+              <p className="citizen-detail__muted">{t('citizenDetail.mapNoPin')}</p>
+            )}
+          </Card>
+
+          <Card className="citizen-detail__section-card">
+            <h2 className="citizen-detail__section-title">{t('citizenDetail.attachmentsTitle')}</h2>
+            <AttachmentGallery attachments={attachments} />
+          </Card>
+
+          <Card className="citizen-detail__section-card">
+            <h2 className="citizen-detail__section-title">{t('citizenDetail.updatesTitle')}</h2>
+            {(complaint.comments ?? []).length === 0 ? (
+              <p className="citizen-detail__muted">{t('citizenDetail.noComments')}</p>
+            ) : (
+              <ul className="citizen-detail__comments">
+                {complaint.comments.map((comment) => (
+                  <li key={comment.id} className="citizen-detail__comment">
+                    <div className="citizen-detail__comment-meta">
+                      <Badge tone="neutral">{comment.authorRole}</Badge>
+                      <time dateTime={new Date(comment.createdAt).toISOString()}>
+                        {formatDate(comment.createdAt, { dateStyle: 'medium', timeStyle: 'short' })}
+                      </time>
+                    </div>
+                    <p dir="auto">{comment.body}</p>
+                  </li>
+                ))}
+              </ul>
+            )}
+
+            <form className="citizen-detail__comment-form" onSubmit={handlePostComment}>
+              <Textarea
+                id="citizen-detail-comment"
+                label={t('citizenDetail.addCommentLabel')}
+                placeholder={t('citizenDetail.addCommentPlaceholder')}
+                value={commentBody}
+                onChange={(event) => setCommentBody(event.target.value)}
+                dir="auto"
+                rows={2}
               />
-            </Suspense>
-          ) : (
-            <p className="citizen-detail__muted">{t('citizenDetail.mapNoPin')}</p>
-          )}
-        </Card>
+              <Button
+                type="submit"
+                variant="secondary"
+                size="sm"
+                loading={commentSubmitting}
+                disabled={!commentBody.trim()}
+              >
+                {t('citizenDetail.addCommentButton')}
+              </Button>
+            </form>
+          </Card>
+
+          {isReopenableStatus ? (
+            <Card className="citizen-detail__reopen-card">
+              <div className="citizen-detail__reopen-row">
+                <Button
+                  variant="secondary"
+                  disabled={!withinReopenWindow}
+                  onClick={() => setReopenOpen(true)}
+                >
+                  {t('citizenDetail.reopenButton')}
+                </Button>
+                {!withinReopenWindow ? (
+                  <p className="citizen-detail__muted">{t('citizenDetail.reopenWindowExpired')}</p>
+                ) : null}
+              </div>
+            </Card>
+          ) : null}
+        </div>
+
+        <aside className="citizen-detail__aside">
+          <Card className="citizen-detail__section-card citizen-detail__timeline-card">
+            <h2 className="citizen-detail__section-title">{t('citizenDetail.timelineTitle')}</h2>
+            <StatusTimeline
+              steps={buildTimelineSteps(complaint, t)}
+              escalated={complaint.status === 'Escalated'}
+            />
+          </Card>
+
+          <Card className="citizen-detail__section-card">
+            <div className="citizen-detail__kv">
+              <span className="citizen-detail__kv-label">{t('citizenDetail.statusLabel')}</span>
+              <strong>
+                <StatusBadge status={BADGE_MAP[complaint.status] || 'submitted'} />
+              </strong>
+            </div>
+            <div className="citizen-detail__kv">
+              <span className="citizen-detail__kv-label">{t('citizenDetail.departmentLabel')}</span>
+              <strong>{departmentName || t('citizenDetail.departmentPending')}</strong>
+            </div>
+            <div className="citizen-detail__kv">
+              <span className="citizen-detail__kv-label">{t('citizenDetail.slaLabel')}</span>
+              <strong>{complaint.sla?.dueAt ? formatDate(complaint.sla.dueAt, { dateStyle: 'medium', timeStyle: 'short' }) : '—'}</strong>
+            </div>
+          </Card>
+        </aside>
       </div>
-
-      <Card className="citizen-detail__section-card">
-        <h2 className="citizen-detail__section-title">{t('citizenDetail.timelineTitle')}</h2>
-        <StatusTimeline
-          steps={buildTimelineSteps(complaint, t)}
-          escalated={complaint.status === 'Escalated'}
-        />
-      </Card>
-
-      <Card className="citizen-detail__section-card">
-        <h2 className="citizen-detail__section-title">{t('citizenDetail.attachmentsTitle')}</h2>
-        <AttachmentGallery attachments={attachments} />
-      </Card>
-
-      <Card className="citizen-detail__section-card">
-        <h2 className="citizen-detail__section-title">{t('citizenDetail.updatesTitle')}</h2>
-        {(complaint.comments ?? []).length === 0 ? (
-          <p className="citizen-detail__muted">{t('citizenDetail.noComments')}</p>
-        ) : (
-          <ul className="citizen-detail__comments">
-            {complaint.comments.map((comment) => (
-              <li key={comment.id} className="citizen-detail__comment">
-                <div className="citizen-detail__comment-meta">
-                  <Badge tone="neutral">{comment.authorRole}</Badge>
-                  <time dateTime={new Date(comment.createdAt).toISOString()}>
-                    {formatDate(comment.createdAt, { dateStyle: 'medium', timeStyle: 'short' })}
-                  </time>
-                </div>
-                <p dir="auto">{comment.body}</p>
-              </li>
-            ))}
-          </ul>
-        )}
-
-        <form className="citizen-detail__comment-form" onSubmit={handlePostComment}>
-          <Textarea
-            id="citizen-detail-comment"
-            label={t('citizenDetail.addCommentLabel')}
-            placeholder={t('citizenDetail.addCommentPlaceholder')}
-            value={commentBody}
-            onChange={(event) => setCommentBody(event.target.value)}
-            dir="auto"
-            rows={2}
-          />
-          <Button
-            type="submit"
-            variant="secondary"
-            size="sm"
-            loading={commentSubmitting}
-            disabled={!commentBody.trim()}
-          >
-            {t('citizenDetail.addCommentButton')}
-          </Button>
-        </form>
-      </Card>
-
-      {isReopenableStatus ? (
-        <Card className="citizen-detail__reopen-card">
-          <div className="citizen-detail__reopen-row">
-            <Button
-              variant="secondary"
-              disabled={!withinReopenWindow}
-              onClick={() => setReopenOpen(true)}
-            >
-              {t('citizenDetail.reopenButton')}
-            </Button>
-            {!withinReopenWindow ? (
-              <p className="citizen-detail__muted">{t('citizenDetail.reopenWindowExpired')}</p>
-            ) : null}
-          </div>
-        </Card>
-      ) : null}
 
       <ConfirmDialog
         open={reopenOpen}

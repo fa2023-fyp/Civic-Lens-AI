@@ -1,6 +1,6 @@
 .citizen-verify {
   display: grid;
-  gap: var(--space-4);
+  gap: var(--space-6);
   min-inline-size: 0;
   max-inline-size: 42rem;
 }
@@ -39,9 +39,9 @@
 
 .citizen-verify__title {
   margin: 0;
-  font-size: clamp(1.375rem, 4vw, 1.875rem);
-  font-weight: 800;
-  line-height: 1.25;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-weight: 600;
+  line-height: 1.2;
 }
 
 .citizen-verify__subtitle,
@@ -60,7 +60,11 @@
 .citizen-verify__section-card,
 .citizen-verify__success-card {
   display: grid;
-  gap: var(--space-3);
+  gap: var(--space-4);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-5);
+  background: var(--surface);
 }
 
 .citizen-verify__success-card {
@@ -72,7 +76,7 @@
 .citizen-verify__section-title {
   margin: 0;
   font-size: var(--text-base);
-  font-weight: 750;
+  font-weight: 600;
 }
 
 .citizen-verify__check-wrap {

@@ -51,7 +51,6 @@ export default function CitizenComplaintsPage() {
   const { t, formatDate } = useI18n();
   const navigate = useNavigate();
 
-  const [chipFilter, setChipFilter] = useState('all');
   const [statusFilter, setStatusFilter] = useState('');
   const [dateFilter, setDateFilter] = useState('all');
   const [search, setSearch] = useState('');
@@ -78,12 +77,6 @@ export default function CitizenComplaintsPage() {
           : null;
 
     return allItems.filter((item) => {
-      if (chipFilter === 'active' && TERMINAL_STATUSES.has(item.status)) return false;
-      if (chipFilter === 'verification' && !VERIFICATION_STATUSES.has(item.status)) return false;
-      if (chipFilter === 'resolved' && item.status !== 'Resolved' && item.status !== 'Resolved (Unverified)') {
-        return false;
-      }
-      if (chipFilter === 'escalated' && !ESCALATED_STATUSES.has(item.status)) return false;
       if (statusFilter && item.status !== statusFilter) return false;
       if (cutoff && Date.parse(item.createdAt) < cutoff) return false;
       if (query) {
@@ -92,19 +85,11 @@ export default function CitizenComplaintsPage() {
       }
       return true;
     });
-  }, [allItems, chipFilter, statusFilter, dateFilter, search]);
+  }, [allItems, statusFilter, dateFilter, search]);
 
   const pageCount = Math.max(1, Math.ceil(filteredItems.length / PAGE_SIZE));
   const currentPage = Math.min(page, pageCount);
   const pageItems = filteredItems.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
-
-  const statusChips = [
-    { id: 'all', label: t('citizenComplaints.chipAll') },
-    { id: 'active', label: t('citizenComplaints.chipActive') },
-    { id: 'verification', label: t('citizenComplaints.chipVerification') },
-    { id: 'resolved', label: t('citizenComplaints.chipResolved') },
-    { id: 'escalated', label: t('citizenComplaints.chipEscalated') },
-  ];
 
   const statusOptions = [
     { value: '', label: t('citizenComplaints.allStatuses') },
@@ -168,7 +153,6 @@ export default function CitizenComplaintsPage() {
   ];
 
   function resetFilters() {
-    setChipFilter('all');
     setStatusFilter('');
     setDateFilter('all');
     setSearch('');
@@ -189,21 +173,6 @@ export default function CitizenComplaintsPage() {
           {t('citizenComplaints.submitNew')}
         </Button>
       </header>
-
-      <div className="citizen-complaints__chips" role="group" aria-label={t('citizenComplaints.statusFilterLabel')}>
-        {statusChips.map((chip) => (
-          <Chip
-            key={chip.id}
-            selected={chipFilter === chip.id}
-            onClick={() => {
-              setChipFilter(chip.id);
-              setPage(1);
-            }}
-          >
-            {chip.label}
-          </Chip>
-        ))}
-      </div>
 
       <div className="citizen-complaints__filters">
         <SearchInput

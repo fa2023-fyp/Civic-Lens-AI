@@ -1,15 +1,12 @@
 .citizen-complaints {
   display: grid;
-  gap: var(--space-4);
+  gap: var(--space-6);
   min-inline-size: 0;
 }
 
 .citizen-complaints__header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: var(--space-3);
+  display: grid;
+  gap: var(--space-1);
 }
 
 .citizen-complaints__kicker {
@@ -23,26 +20,33 @@
 
 .citizen-complaints__title {
   margin: 0;
-  font-size: clamp(1.375rem, 4vw, 1.875rem);
-  font-weight: 800;
-  line-height: 1.25;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-weight: 600;
+  line-height: 1.2;
 }
 
 .citizen-complaints__subtitle {
   margin: 0;
   color: var(--text-muted);
-  font-size: var(--text-sm);
-}
-
-.citizen-complaints__chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  max-inline-size: 60ch;
 }
 
 .citizen-complaints__filters {
-  display: grid;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   gap: var(--space-3);
+  padding: var(--space-3);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.citizen-complaints__filters > * {
+  flex: 1 1 auto;
+  min-inline-size: 14rem;
 }
 
 .citizen-complaints__skeletons,
@@ -54,6 +58,7 @@
 
 .citizen-complaints__desktop-table {
   display: none;
+  min-inline-size: 0;
 }
 
 .citizen-complaints__id-cell {
@@ -72,11 +77,6 @@
 }
 
 @media (min-width: 48rem) {
-  .citizen-complaints__filters {
-    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr);
-    align-items: end;
-  }
-
   .citizen-complaints__mobile-list {
     display: none;
   }
