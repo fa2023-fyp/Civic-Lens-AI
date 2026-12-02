@@ -68,9 +68,9 @@
 
 .admin-map__layout {
   display: grid;
-  grid-template-columns: 280px 1fr;
+  grid-template-columns: 17.5rem 1fr;
   gap: var(--space-6);
-  min-block-size: 600px;
+  min-block-size: 37.5rem;
 }
 
 .admin-map__sidebar {
@@ -92,7 +92,7 @@
   inset-inline-start: var(--space-4);
   inset-block-start: var(--space-4);
   z-index: 100;
-  max-inline-size: 280px;
+  max-inline-size: 17.5rem;
   box-shadow: var(--shadow-md);
 }
 
@@ -115,8 +115,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  inline-size: 28px;
-  block-size: 28px;
+  inline-size: var(--space-7);
+  block-size: var(--space-7);
   border: 1px solid var(--border);
   border-radius: var(--radius-2);
   background: var(--surface);
@@ -180,15 +180,15 @@
 }
 
 .admin-map__legend-swatch {
-  inline-size: 12px;
-  block-size: 12px;
+  inline-size: var(--space-3);
+  block-size: var(--space-3);
   border-radius: var(--radius-pill);
   flex-shrink: 0;
 }
 
 .admin-map__map-wrapper {
   position: relative;
-  min-block-size: 600px;
+  min-block-size: 37.5rem;
   border: 1px solid var(--border);
   border-radius: var(--radius-3);
   overflow: hidden;
@@ -198,7 +198,7 @@
 .admin-map__canvas {
   inline-size: 100%;
   block-size: 100%;
-  min-block-size: 600px;
+  min-block-size: 37.5rem;
 }
 
 .admin-map__hotspots {

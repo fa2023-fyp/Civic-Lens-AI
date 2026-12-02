@@ -63,7 +63,7 @@
 
 .admin-audit__table th {
   font-size: var(--text-xs);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--text-muted);
@@ -214,8 +214,8 @@
 }
 
 .admin-automation__status-dot {
-  inline-size: 8px;
-  block-size: 8px;
+  inline-size: var(--space-2);
+  block-size: var(--space-2);
   border-radius: var(--radius-pill);
   flex-shrink: 0;
 }
@@ -254,7 +254,7 @@
 
 .admin-automation__delivery-table th {
   font-size: var(--text-xs);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--text-muted);
@@ -454,12 +454,12 @@
 }
 
 .notifications-page__unread-dot {
-  inline-size: 8px;
-  block-size: 8px;
+  inline-size: var(--space-2);
+  block-size: var(--space-2);
   border-radius: var(--radius-pill);
   background: var(--brand-600);
   flex-shrink: 0;
-  margin-block-start: 0.25rem;
+  margin-block-start: var(--space-1);
 }
 
 .notifications-page__item-content {
@@ -493,14 +493,14 @@
   position: absolute;
   inset-inline-end: 0;
   inset-block-start: calc(100% + var(--space-2));
-  inline-size: 360px;
+  inline-size: 22.5rem;
   border: 1px solid var(--border);
   border-radius: var(--radius-3);
   background: var(--surface);
   box-shadow: var(--shadow-lg);
   padding: var(--space-3);
   z-index: var(--z-dropdown);
-  max-block-size: 400px;
+  max-block-size: 25rem;
   overflow-y: auto;
 }
 
@@ -523,8 +523,8 @@
 }
 
 .staff-layout__notification-panel .notifications-page__unread-dot {
-  inline-size: 6px;
-  block-size: 6px;
+  inline-size: var(--space-1);
+  block-size: var(--space-1);
 }
 
 @media (max-width: 640px) {
