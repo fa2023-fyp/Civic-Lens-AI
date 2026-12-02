@@ -74,7 +74,8 @@
   padding-inline: var(--space-1);
   padding-block: calc(var(--space-1) / 2);
   font-weight: 600;
-  box-shadow: 0 0 0 2px var(--ai-tint);
+  outline: 2px solid var(--ai-tint);
+  outline-offset: -2px;
   transition: background var(--dur-base) var(--ease-out);
 }
 
@@ -97,7 +98,7 @@
   font: inherit;
   font-size: var(--text-xs);
   cursor: pointer;
-  transition: all var(--dur-base) var(--ease-out);
+  transition: border-color var(--dur-base) var(--ease-out), background-color var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
   outline: none;
 }
 
@@ -110,7 +111,8 @@
 .entity-chips__chip.is-active {
   border-color: var(--ai);
   background: var(--ai-tint);
-  box-shadow: 0 0 0 1px var(--ai);
+  outline: 1px solid var(--ai);
+  outline-offset: -1px;
 }
 
 .entity-chips__chip.is-missing {

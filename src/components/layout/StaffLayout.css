@@ -87,7 +87,6 @@
   border-radius: var(--radius-pill);
   background: var(--status-danger);
   pointer-events: none;
-  animation: staff-notification-pulse 1.8s var(--ease-in-out) infinite;
 }
 
 .staff-layout__profile-menu {
@@ -272,13 +271,6 @@
   margin: 0;
 }
 
-@keyframes staff-notification-pulse {
-  50% {
-    opacity: 0.35;
-    transform: scale(0.78);
-  }
-}
-
 @media (max-width: 48rem) {
   .staff-layout__topbar-inner {
     display: grid;
@@ -342,7 +334,7 @@
     block-size: 100dvh;
     visibility: hidden;
     border-inline-end: var(--border-width) solid var(--border);
-    box-shadow: var(--shadow-xl);
+    box-shadow: var(--shadow-lg);
     transform: translateX(-105%);
     transition:
       transform var(--dur-base) var(--ease-out),
@@ -352,7 +344,7 @@
   .staff-layout.is-mobile-sidebar-open .staff-layout__sidebar {
     visibility: visible;
     transform: translateX(0);
-    transition-delay: 0s;
+    transition-delay: 0;
   }
 
   .staff-layout.is-sidebar-collapsed .staff-layout__sidebar-heading,
@@ -403,10 +395,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .staff-layout__sidebar {
-    transition-duration: 150ms;
-  }
-
-  .staff-layout__notification-badge {
-    animation: none;
+    transition-duration: var(--dur-fast);
   }
 }

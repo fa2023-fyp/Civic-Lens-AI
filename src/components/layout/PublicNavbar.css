@@ -245,6 +245,6 @@ html[dir='rtl'] .public-navbar__drawer-link::after {
   .public-navbar,
   .public-navbar__link::after,
   .public-navbar__drawer-link::after {
-    transition-duration: 150ms;
+    transition-duration: var(--dur-fast);
   }
 }

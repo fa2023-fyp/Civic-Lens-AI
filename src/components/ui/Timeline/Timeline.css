@@ -20,7 +20,7 @@
   transform-origin: top center;
   background: var(--brand-soft);
   content: '';
-  transition: transform 650ms var(--ease-out);
+  transition: transform var(--dur-slow) var(--ease-out);
 }
 
 .ui-timeline__reveal.is-visible .ui-timeline::before {
@@ -43,7 +43,6 @@
   border: 3px solid var(--surface);
   border-radius: var(--radius-pill);
   background: var(--brand);
-  box-shadow: 0 0 0 var(--border-width) var(--brand);
 }
 
 .ui-timeline__entry {
@@ -94,6 +93,6 @@
 @media (prefers-reduced-motion: reduce) {
   .ui-timeline::before {
     transform: none;
-    transition-duration: 150ms;
+    transition-duration: var(--dur-fast);
   }
 }

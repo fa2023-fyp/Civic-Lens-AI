@@ -27,7 +27,6 @@
 .topbar--scrolled {
   background: color-mix(in srgb, var(--surface) 88%, transparent);
   box-shadow: var(--shadow-sm);
-  backdrop-filter: blur(var(--space-4));
 }
 
 .topbar__brand {

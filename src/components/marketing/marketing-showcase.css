@@ -109,8 +109,8 @@
   grid-template-rows: 0fr;
   opacity: 0;
   transition:
-    grid-template-rows 200ms var(--ease-out),
-    opacity 150ms var(--ease-out);
+    grid-template-rows var(--dur-base) var(--ease-out),
+    opacity var(--dur-fast) var(--ease-out);
 }
 
 .marketing-faq__panel.is-expanded {
@@ -324,19 +324,11 @@
     padding-block: var(--space-6);
   }
 }
-
 @media (prefers-reduced-motion: reduce) {
   .marketing-faq__icon,
   .marketing-faq__panel {
-    transition-duration: 150ms;
+    transition-duration: var(--dur-fast);
   }
-}
-.marketing-floating-orbs {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--brand) 6%, transparent), transparent 70%);
-  opacity: 0.06;
 }
 
 .marketing-phone-mockup {
