@@ -4,11 +4,10 @@ import { ReassignDialog } from '../../components/complaint/ReassignDialog.jsx';
 import { StatusBadge } from '../../components/complaint/StatusBadge.jsx';
 import { Badge } from '../../components/ui/Badge/Badge.jsx';
 import { Button } from '../../components/ui/Button/Button.jsx';
-import { Card } from '../../components/ui/Card/Card.jsx';
 import { ConfirmDialog } from '../../components/ui/ConfirmDialog/ConfirmDialog.jsx';
 import { EmptyState } from '../../components/ui/EmptyState/EmptyState.jsx';
 import { ErrorState } from '../../components/ui/ErrorState/ErrorState.jsx';
-import { InlineAlert } from '../../components/ui/InlineAlert/InlineAlert.jsx';
+import { Icon } from '../../components/ui/Icon/Icon.jsx';
 import { Modal } from '../../components/ui/Modal/Modal.jsx';
 import { Select } from '../../components/ui/Select/Select.jsx';
 import { Skeleton } from '../../components/ui/Skeleton/Skeleton.jsx';
@@ -225,6 +224,20 @@ export default function EscalationsPage() {
   const isLoading = status === 'loading' || status === 'idle';
   const demoLabel = t('preview.demoBadge');
 
+  const kpis = useMemo(() => {
+    let total = 0;
+    let level1 = 0;
+    let level2 = 0;
+    let level3plus = 0;
+    for (const row of escalations) {
+      total += 1;
+      if (row.currentLevel === 1) level1 += 1;
+      else if (row.currentLevel === 2) level2 += 1;
+      else if (row.currentLevel >= 3) level3plus += 1;
+    }
+    return { total, level1, level2, level3plus };
+  }, [escalations]);
+
   if (status === 'error' || (status === 'success' && !data)) {
     return (
       <div className="escalations">
@@ -254,7 +267,29 @@ export default function EscalationsPage() {
         </div>
       </header>
 
-      <Card className="escalations__filters">
+      <div className="escalations__kpi-strip" aria-label={t('escalations.kpiStripLabel')}>
+        <div className="escalations__kpi">
+          <dt className="escalations__kpi-label">{t('escalations.kpiTotal')}</dt>
+          <dd className="escalations__kpi-value">{isLoading ? '—' : kpis.total}</dd>
+        </div>
+        <div className="escalations__kpi-divider" aria-hidden="true"></div>
+        <div className="escalations__kpi">
+          <dt className="escalations__kpi-label">{t('escalations.kpiLevel1')}</dt>
+          <dd className="escalations__kpi-value">{isLoading ? '—' : kpis.level1}</dd>
+        </div>
+        <div className="escalations__kpi-divider" aria-hidden="true"></div>
+        <div className="escalations__kpi">
+          <dt className="escalations__kpi-label">{t('escalations.kpiLevel2')}</dt>
+          <dd className="escalations__kpi-value">{isLoading ? '—' : kpis.level2}</dd>
+        </div>
+        <div className="escalations__kpi-divider" aria-hidden="true"></div>
+        <div className="escalations__kpi">
+          <dt className="escalations__kpi-label">{t('escalations.kpiLevel3Plus')}</dt>
+          <dd className="escalations__kpi-value">{isLoading ? '—' : kpis.level3plus}</dd>
+        </div>
+      </div>
+
+      <div className="escalations__filters">
         <Select
           label={t('escalations.levelFilter')}
           value={level}
@@ -269,7 +304,7 @@ export default function EscalationsPage() {
           placeholder={t('escalations.searchPlaceholder')}
           aria-label={t('escalations.searchLabel')}
         />
-      </Card>
+      </div>
 
       {isLoading ? (
         <div className="escalations__skeleton">
@@ -292,7 +327,10 @@ export default function EscalationsPage() {
                   <StatusBadge status="escalated" />
                   {row.isSynthetic ? <DemoDataBadge>{demoLabel}</DemoDataBadge> : null}
                 </div>
-                <Badge tone="danger">{t('escalations.level', { level: row.currentLevel })}</Badge>
+                <div className="escalations__level">
+                  <Icon name="alert-triangle" size={16} aria-hidden="true" />
+                  <span>{t('escalations.level', { level: row.currentLevel })}</span>
+                </div>
               </div>
 
               <dl className="escalations__meta">
@@ -310,20 +348,21 @@ export default function EscalationsPage() {
                 </div>
                 <div className="escalations__meta-item">
                   <dt>{t('escalations.colNext')}</dt>
-                  <dd>
+                  <dd className="escalations__next-timer">
                     {row.atMaxLevel
                       ? t('escalations.maxLevel')
                       : row.nextRemaining != null && row.nextRemaining > 0
-                        ? t('escalations.nextIn', { time: formatDuration(row.nextRemaining) })
-                        : t('escalations.nextDue')}
+                      ? t('escalations.nextIn', { time: formatDuration(row.nextRemaining) })
+                      : t('escalations.nextDue')}
                   </dd>
                 </div>
               </dl>
 
               {row.nextRemaining != null && row.nextRemaining <= 0 && !row.atMaxLevel ? (
-                <InlineAlert tone="warning" title={t('escalations.nextDueTitle')}>
-                  {t('escalations.nextDueBody')}
-                </InlineAlert>
+                <div className="escalations__alert" role="alert">
+                  <Icon name="alarm" size={16} aria-hidden="true" />
+                  <span>{t('escalations.nextDueBody')}</span>
+                </div>
               ) : null}
 
               <div className="escalations__actions">

@@ -7,11 +7,9 @@ import { StatusBadge } from '../../components/complaint/StatusBadge.jsx';
 import { AnimatedNumber } from '../../components/ui/AnimatedNumber.jsx';
 import { Badge } from '../../components/ui/Badge/Badge.jsx';
 import { Button } from '../../components/ui/Button/Button.jsx';
-import { Card } from '../../components/ui/Card/Card.jsx';
 import { DataTable } from '../../components/ui/DataTable/DataTable.jsx';
 import { ErrorState } from '../../components/ui/ErrorState/ErrorState.jsx';
 import { Icon } from '../../components/ui/Icon/Icon.jsx';
-import { InlineAlert } from '../../components/ui/InlineAlert/InlineAlert.jsx';
 import { KPITile } from '../../components/ui/KPITile/KPITile.jsx';
 import { Skeleton } from '../../components/ui/Skeleton/Skeleton.jsx';
 import { SkeletonCard } from '../../components/ui/SkeletonCard/SkeletonCard.jsx';
@@ -309,8 +307,8 @@ export default function SupervisorDashboardPage() {
       label: t('supervisorDashboard.tabOverview'),
       content: (
         <div className="supervisor-dashboard__tab-grid">
-          <Card className="supervisor-dashboard__chart-card">
-            <div className="supervisor-dashboard__card-head">
+          <div className="supervisor-dashboard__chart-panel">
+            <div className="supervisor-dashboard__panel-head">
               <h2 className="supervisor-dashboard__section-title">
                 {t('supervisorDashboard.workloadTitle')}
               </h2>
@@ -326,10 +324,10 @@ export default function SupervisorDashboardPage() {
                 />
               </Suspense>
             )}
-          </Card>
+          </div>
 
-          <Card className="supervisor-dashboard__officer-card">
-            <div className="supervisor-dashboard__card-head">
+          <div className="supervisor-dashboard__officer-panel">
+            <div className="supervisor-dashboard__panel-head">
               <h2 className="supervisor-dashboard__section-title">
                 {t('supervisorDashboard.officerWorkloadTitle')}
               </h2>
@@ -356,7 +354,7 @@ export default function SupervisorDashboardPage() {
                 }}
               />
             )}
-          </Card>
+          </div>
         </div>
       ),
     },
@@ -364,8 +362,8 @@ export default function SupervisorDashboardPage() {
       id: 'sla',
       label: t('supervisorDashboard.tabSla'),
       content: (
-        <Card className="supervisor-dashboard__list-card">
-          <div className="supervisor-dashboard__card-head">
+        <div className="supervisor-dashboard__list-panel">
+          <div className="supervisor-dashboard__panel-head">
             <h2 className="supervisor-dashboard__section-title">
               {t('supervisorDashboard.slaTitle')}
             </h2>
@@ -417,15 +415,15 @@ export default function SupervisorDashboardPage() {
               })}
             </ul>
           )}
-        </Card>
+        </div>
       ),
     },
     {
       id: 'reopened',
       label: t('supervisorDashboard.tabReopened'),
       content: (
-        <Card className="supervisor-dashboard__list-card">
-          <div className="supervisor-dashboard__card-head">
+        <div className="supervisor-dashboard__list-panel">
+          <div className="supervisor-dashboard__panel-head">
             <h2 className="supervisor-dashboard__section-title">
               {t('supervisorDashboard.reopenedTitle')}
             </h2>
@@ -453,15 +451,15 @@ export default function SupervisorDashboardPage() {
               ))}
             </ul>
           )}
-        </Card>
+        </div>
       ),
     },
     {
       id: 'queue',
       label: t('supervisorDashboard.tabQueue'),
       content: (
-        <Card className="supervisor-dashboard__list-card">
-          <div className="supervisor-dashboard__card-head">
+        <div className="supervisor-dashboard__list-panel">
+          <div className="supervisor-dashboard__panel-head">
             <h2 className="supervisor-dashboard__section-title">
               {t('supervisorDashboard.queueTitle')}
             </h2>
@@ -473,9 +471,13 @@ export default function SupervisorDashboardPage() {
             </div>
           </div>
           {over24h.length ? (
-            <InlineAlert tone="warning" title={t('supervisorDashboard.queueAlertTitle')}>
-              {t('supervisorDashboard.queueAlertBody', { count: over24h.length })}
-            </InlineAlert>
+            <div className="supervisor-dashboard__alert" role="alert">
+              <Icon name="alarm" size={16} aria-hidden="true" />
+              <span>{t('supervisorDashboard.queueAlertBody', { count: over24h.length })}</span>
+              <Button variant="ghost" size="sm" as={Link} to="/supervisor/review-queue">
+                {t('supervisorDashboard.viewOverdue')}
+              </Button>
+            </div>
           ) : null}
           {isLoading ? (
             <div className="supervisor-dashboard__skeleton-rows">
@@ -501,7 +503,7 @@ export default function SupervisorDashboardPage() {
               })}
             </ul>
           )}
-        </Card>
+        </div>
       ),
     },
   ];
@@ -535,53 +537,44 @@ export default function SupervisorDashboardPage() {
         </div>
       </header>
 
-      <section className="supervisor-dashboard__kpis" aria-label={t('supervisorDashboard.title')}>
-        <KPITile
-          label={t('supervisorDashboard.kpiOpen')}
-          value={isLoading ? '—' : <AnimatedNumber value={kpis.open} />}
-          demoDataLabel={demoLabel}
-        />
-        <KPITile
-          label={t('supervisorDashboard.kpiAtRisk')}
-          value={isLoading ? '—' : <AnimatedNumber value={kpis.atRisk} />}
-          deltaTone="warning"
-          demoDataLabel={demoLabel}
-        />
-        <KPITile
-          label={t('supervisorDashboard.kpiOverdue')}
-          value={isLoading ? '—' : <AnimatedNumber value={kpis.overdue} />}
-          deltaTone="danger"
-          demoDataLabel={demoLabel}
-        />
-        <KPITile
-          label={t('supervisorDashboard.kpiEscalated')}
-          value={isLoading ? '—' : <AnimatedNumber value={kpis.escalated} />}
-          deltaTone="danger"
-          demoDataLabel={demoLabel}
-        />
-        <KPITile
-          label={t('supervisorDashboard.kpiReopened')}
-          value={isLoading ? '—' : <AnimatedNumber value={kpis.reopened} />}
-          demoDataLabel={demoLabel}
-        />
-        <KPITile
-          label={t('supervisorDashboard.kpiQueue')}
-          value={isLoading ? '—' : <AnimatedNumber value={kpis.queueSize} />}
-          demoDataLabel={demoLabel}
-        />
-        <KPITile
-          label={t('supervisorDashboard.kpiOldestWait')}
-          value={
-            isLoading
-              ? '—'
-              : kpis.oldestWait
-                ? formatDuration(kpis.oldestWait)
-                : t('supervisorDashboard.noWait')
-          }
-          deltaTone={kpis.oldestWait >= DAY_MS ? 'danger' : 'neutral'}
-          demoDataLabel={demoLabel}
-        />
-      </section>
+      <div className="supervisor-dashboard__kpi-strip" aria-label={t('supervisorDashboard.kpiStripLabel')}>
+        <div className="supervisor-dashboard__kpi">
+          <dt className="supervisor-dashboard__kpi-label">{t('supervisorDashboard.kpiOpen')}</dt>
+          <dd className="supervisor-dashboard__kpi-value">{isLoading ? '—' : <AnimatedNumber value={kpis.open} />}</dd>
+        </div>
+        <div className="supervisor-dashboard__kpi-divider" aria-hidden="true"></div>
+        <div className="supervisor-dashboard__kpi">
+          <dt className="supervisor-dashboard__kpi-label">{t('supervisorDashboard.kpiAtRisk')}</dt>
+          <dd className="supervisor-dashboard__kpi-value">{isLoading ? '—' : <AnimatedNumber value={kpis.atRisk} />}</dd>
+        </div>
+        <div className="supervisor-dashboard__kpi-divider" aria-hidden="true"></div>
+        <div className="supervisor-dashboard__kpi">
+          <dt className="supervisor-dashboard__kpi-label">{t('supervisorDashboard.kpiOverdue')}</dt>
+          <dd className="supervisor-dashboard__kpi-value">{isLoading ? '—' : <AnimatedNumber value={kpis.overdue} />}</dd>
+        </div>
+        <div className="supervisor-dashboard__kpi-divider" aria-hidden="true"></div>
+        <div className="supervisor-dashboard__kpi">
+          <dt className="supervisor-dashboard__kpi-label">{t('supervisorDashboard.kpiEscalated')}</dt>
+          <dd className="supervisor-dashboard__kpi-value">{isLoading ? '—' : <AnimatedNumber value={kpis.escalated} />}</dd>
+        </div>
+        <div className="supervisor-dashboard__kpi-divider" aria-hidden="true"></div>
+        <div className="supervisor-dashboard__kpi">
+          <dt className="supervisor-dashboard__kpi-label">{t('supervisorDashboard.kpiReopened')}</dt>
+          <dd className="supervisor-dashboard__kpi-value">{isLoading ? '—' : <AnimatedNumber value={kpis.reopened} />}</dd>
+        </div>
+        <div className="supervisor-dashboard__kpi-divider" aria-hidden="true"></div>
+        <div className="supervisor-dashboard__kpi">
+          <dt className="supervisor-dashboard__kpi-label">{t('supervisorDashboard.kpiQueue')}</dt>
+          <dd className="supervisor-dashboard__kpi-value">{isLoading ? '—' : <AnimatedNumber value={kpis.queueSize} />}</dd>
+        </div>
+        <div className="supervisor-dashboard__kpi-divider" aria-hidden="true"></div>
+        <div className="supervisor-dashboard__kpi">
+          <dt className="supervisor-dashboard__kpi-label">{t('supervisorDashboard.kpiOldestWait')}</dt>
+          <dd className="supervisor-dashboard__kpi-value">
+            {isLoading ? '—' : kpis.oldestWait ? formatDuration(kpis.oldestWait) : t('supervisorDashboard.noWait')}
+          </dd>
+        </div>
+      </div>
 
       <Tabs tabs={tabs} label={t('supervisorDashboard.tabsLabel')} />
 
