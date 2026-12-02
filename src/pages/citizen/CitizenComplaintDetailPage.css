@@ -162,6 +162,6 @@
 
   .citizen-detail__timeline-card {
     position: sticky;
-    top: var(--space-6);
+    inset-block-start: var(--space-6);
   }
 }

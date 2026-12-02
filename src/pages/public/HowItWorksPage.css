@@ -175,11 +175,11 @@
   min-block-size: 9rem;
   place-content: center;
   gap: var(--space-3);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid var(--dark-border);
   border-radius: var(--radius-xl);
   padding: var(--space-4);
   text-align: center;
-  background: rgba(255, 255, 255, 0.06);
+  background: color-mix(in srgb, var(--dark-text) 6%, transparent);
 }
 
 .how-verification__node > span {

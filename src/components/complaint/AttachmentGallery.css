@@ -37,7 +37,7 @@
   display: grid;
   place-items: center;
   padding: var(--space-4);
-  background: rgb(11 18 16 / 82%);
+  background: var(--overlay-scrim);
 }
 
 .complaint-lightbox {

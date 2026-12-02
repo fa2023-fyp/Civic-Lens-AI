@@ -126,7 +126,7 @@
 
 .landing-emergency p {
   margin: 0;
-  color: rgba(255, 255, 255, 0.78);
+  color: var(--dark-text-muted);
 }
 
 .landing-emergency .landing-section__kicker {
@@ -148,7 +148,7 @@
 .landing-emergency__numbers li {
   display: flex;
   justify-content: space-between;
-  border-block-end: 1px solid rgba(255, 255, 255, 0.14);
+  border-block-end: 1px solid var(--dark-border);
   padding-block: var(--space-3);
   gap: var(--space-4);
 }

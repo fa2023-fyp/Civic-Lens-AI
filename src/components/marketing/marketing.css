@@ -61,7 +61,7 @@
 }
 
 .marketing-section-header--dark .marketing-section-header__kicker {
-  color: #6ee7b7;
+  color: var(--emerald-300);
 }
 
 .marketing-section-header--dark .marketing-section-header__headline {
@@ -138,8 +138,8 @@
 }
 
 .marketing-content-card--dark .marketing-content-card__icon-tile {
-  background: rgb(16 185 129 / 16%);
-  color: #6ee7b7;
+  background: var(--brand-soft-dark);
+  color: var(--emerald-300);
 }
 
 .marketing-content-card__label {
@@ -151,7 +151,7 @@
 }
 
 .marketing-content-card--dark .marketing-content-card__label {
-  color: #6ee7b7;
+  color: var(--emerald-300);
 }
 
 .marketing-content-card__title {
@@ -187,7 +187,7 @@
 }
 
 .marketing-content-card--dark .marketing-content-card__link {
-  color: #6ee7b7;
+  color: var(--emerald-300);
 }
 
 @media (max-width: 48rem) {
