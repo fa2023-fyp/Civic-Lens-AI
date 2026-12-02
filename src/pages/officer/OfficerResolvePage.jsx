@@ -3,7 +3,6 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { DemoDataBadge } from '../../components/complaint/DemoDataBadge.jsx';
 import { ResolutionCard } from '../../components/complaint/ResolutionCard.jsx';
 import { Button } from '../../components/ui/Button/Button.jsx';
-import { Card } from '../../components/ui/Card/Card.jsx';
 import { Checkbox } from '../../components/ui/Checkbox/Checkbox.jsx';
 import { ErrorState } from '../../components/ui/ErrorState/ErrorState.jsx';
 import { FileDrop } from '../../components/ui/FileDrop/FileDrop.jsx';
@@ -145,8 +144,8 @@ export default function OfficerResolvePage() {
     complaint.location?.locality || complaint.locality || t('officerResolve.locationUnknown');
   const canSubmit = RESOLVABLE_STATUSES.has(complaint.status);
 
-  return (
-    <div className="officer-resolve">
+return (
+    <div className="officer-resolve container--form">
       <div className="officer-resolve__top">
         <Link className="officer-resolve__back" to={`/officer/complaints/${complaint.id}`}>
           <Icon name="arrow-left" size={16} flip />
@@ -179,157 +178,158 @@ export default function OfficerResolvePage() {
         </InlineAlert>
       ) : null}
 
-      <div className="officer-resolve__grid">
-        <Card className="officer-resolve__form-card">
-          <form className="officer-resolve__form" onSubmit={handleSubmit} noValidate>
-            <Textarea
-              id="resolve-description"
-              label={t('officerResolve.descriptionLabel')}
-              hint={t('officerResolve.descriptionHint')}
-              placeholder={t('officerResolve.descriptionPlaceholder')}
-              value={description}
-              onChange={(event) => {
-                setDescription(event.target.value);
-                if (errors.description) setErrors((prev) => ({ ...prev, description: '' }));
-              }}
-              minLength={MIN_DESCRIPTION}
-              showCount
-              required
-              dir="auto"
-              rows={4}
-              error={errors.description}
-            />
+      <form className="officer-resolve__form" onSubmit={handleSubmit} noValidate>
+        <div className="officer-resolve__section">
+          <h2 className="officer-resolve__section-title">{t('officerResolve.resolutionDetails')}</h2>
+          <Textarea
+            id="resolve-description"
+            label={t('officerResolve.descriptionLabel')}
+            hint={t('officerResolve.descriptionHint')}
+            placeholder={t('officerResolve.descriptionPlaceholder')}
+            value={description}
+            onChange={(event) => {
+              setDescription(event.target.value);
+              if (errors.description) setErrors((prev) => ({ ...prev, description: '' }));
+            }}
+            minLength={MIN_DESCRIPTION}
+            showCount
+            required
+            dir="auto"
+            rows={4}
+            error={errors.description}
+          />
 
-            <Textarea
-              id="resolve-action"
-              label={t('officerResolve.actionLabel')}
-              placeholder={t('officerResolve.actionPlaceholder')}
-              value={actionPerformed}
-              onChange={(event) => setActionPerformed(event.target.value)}
-              dir="auto"
-              rows={2}
-            />
+          <Textarea
+            id="resolve-action"
+            label={t('officerResolve.actionLabel')}
+            placeholder={t('officerResolve.actionPlaceholder')}
+            value={actionPerformed}
+            onChange={(event) => setActionPerformed(event.target.value)}
+            dir="auto"
+            rows={2}
+          />
 
-            <Input
-              id="resolve-completion"
-              type="datetime-local"
-              label={t('officerResolve.completionLabel')}
-              value={completionAt}
-              onChange={(event) => setCompletionAt(event.target.value)}
-            />
-
-            <fieldset className="officer-resolve__evidence">
-              <legend className="officer-resolve__evidence-legend">
-                {t('officerResolve.evidenceLegend')}
-              </legend>
-              <p className="officer-resolve__evidence-hint">{t('officerResolve.evidenceHint')}</p>
-              <FileDrop
-                id="resolve-before"
-                label={t('officerResolve.beforeLabel')}
-                files={beforeFiles}
-                onFilesChange={setBeforeFiles}
-                acceptTypes={['image/jpeg', 'image/png']}
-                maxFiles={MAX_FILES}
-                maxSizeBytes={MAX_FILE_BYTES}
-              />
-              <FileDrop
-                id="resolve-after"
-                label={t('officerResolve.afterLabel')}
-                files={afterFiles}
-                onFilesChange={setAfterFiles}
-                acceptTypes={['image/jpeg', 'image/png']}
-                maxFiles={MAX_FILES}
-                maxSizeBytes={MAX_FILE_BYTES}
-              />
-              {errors.evidence ? (
-                <p className="officer-resolve__field-error" role="alert">
-                  {errors.evidence}
-                </p>
-              ) : null}
-            </fieldset>
-
-            <Checkbox
-              id="resolve-relevance"
-              label={t('officerResolve.relevanceToggle')}
-              checked={relevanceEnabled}
-              onChange={(event) => setRelevanceEnabled(event.target.checked)}
-            />
-
-            {relevanceEnabled ? (
-              <InlineAlert tone="info" title={t('officerResolve.relevanceTitle')}>
-                <div className="officer-resolve__relevance">
-                  <DemoDataBadge>{t('preview.demoBadge')}</DemoDataBadge>
-                  <span>
-                    {t('officerResolve.relevanceEstimate', {
-                      value: formatNumber(RELEVANCE_ESTIMATE, {
-                        style: 'percent',
-                        maximumFractionDigits: 0,
-                      }),
-                    })}
-                  </span>
-                </div>
-                <p className="officer-resolve__relevance-caveat">
-                  {t('officerResolve.relevanceCaveat')}
-                </p>
-              </InlineAlert>
-            ) : null}
-
-            <div className="officer-resolve__actions">
-              <Button
-                as={Link}
-                to={`/officer/complaints/${complaint.id}`}
-                variant="secondary"
-                size="md"
-              >
-                {t('common.cancel')}
-              </Button>
-              <Button
-                type="submit"
-                variant="cta"
-                size="lg"
-                loading={submitting}
-                disabled={!canSubmit}
-                iconStart="check"
-              >
-                {t('officerResolve.submitButton')}
-              </Button>
-            </div>
-          </form>
-        </Card>
-
-        <div className="officer-resolve__aside">
-          <Card className="officer-resolve__location-card">
-            <h2 className="officer-resolve__section-title">{t('officerResolve.locationLabel')}</h2>
-            <p className="officer-resolve__location-text" dir="auto">
-              {locationText}
-            </p>
-            {hasCoords ? (
-              <Suspense fallback={<Skeleton height="10rem" />}>
-                <LeafletMapPane
-                  lat={complaint.location.lat}
-                  lng={complaint.location.lng}
-                  ariaLabel={t('officerResolve.locationLabel')}
-                />
-              </Suspense>
-            ) : null}
-          </Card>
-
-          <Card className="officer-resolve__preview-card">
-            <h2 className="officer-resolve__section-title">{t('officerResolve.previewTitle')}</h2>
-            <p className="officer-resolve__preview-subtitle">{t('officerResolve.previewSubtitle')}</p>
-            {description.trim() || previewEvidence.length || actionPerformed.trim() ? (
-              <ResolutionCard
-                description={description.trim()}
-                actionsPerformed={actionPerformed.trim() ? [actionPerformed.trim()] : []}
-                evidence={previewEvidence}
-                timestamp={completionAt ? new Date(completionAt).toISOString() : null}
-              />
-            ) : (
-              <p className="officer-resolve__preview-empty">{t('officerResolve.previewEmpty')}</p>
-            )}
-          </Card>
+          <Input
+            id="resolve-completion"
+            type="datetime-local"
+            label={t('officerResolve.completionLabel')}
+            value={completionAt}
+            onChange={(event) => setCompletionAt(event.target.value)}
+          />
         </div>
-      </div>
+
+        <div className="officer-resolve__section">
+          <h2 className="officer-resolve__section-title">{t('officerResolve.evidenceLegend')}</h2>
+          <p className="officer-resolve__evidence-hint">{t('officerResolve.evidenceHint')}</p>
+          <div className="officer-resolve__evidence-uploads">
+            <FileDrop
+              id="resolve-before"
+              label={t('officerResolve.beforeLabel')}
+              files={beforeFiles}
+              onFilesChange={setBeforeFiles}
+              acceptTypes={['image/jpeg', 'image/png']}
+              maxFiles={MAX_FILES}
+              maxSizeBytes={MAX_FILE_BYTES}
+            />
+            <FileDrop
+              id="resolve-after"
+              label={t('officerResolve.afterLabel')}
+              files={afterFiles}
+              onFilesChange={setAfterFiles}
+              acceptTypes={['image/jpeg', 'image/png']}
+              maxFiles={MAX_FILES}
+              maxSizeBytes={MAX_FILE_BYTES}
+            />
+          </div>
+          {errors.evidence ? (
+            <p className="officer-resolve__field-error" role="alert">
+              {errors.evidence}
+            </p>
+          ) : null}
+        </div>
+
+        <div className="officer-resolve__section">
+          <Checkbox
+            id="resolve-relevance"
+            label={t('officerResolve.relevanceToggle')}
+            checked={relevanceEnabled}
+            onChange={(event) => setRelevanceEnabled(event.target.checked)}
+          />
+
+          {relevanceEnabled ? (
+            <InlineAlert tone="info" title={t('officerResolve.relevanceTitle')}>
+              <div className="officer-resolve__relevance">
+                <DemoDataBadge>{t('preview.demoBadge')}</DemoDataBadge>
+                <span>
+                  {t('officerResolve.relevanceEstimate', {
+                    value: formatNumber(RELEVANCE_ESTIMATE, {
+                      style: 'percent',
+                      maximumFractionDigits: 0,
+                    }),
+                  })}
+                </span>
+              </div>
+              <p className="officer-resolve__relevance-caveat">
+                {t('officerResolve.relevanceCaveat')}
+              </p>
+            </InlineAlert>
+          ) : null}
+        </div>
+
+        <div className="officer-resolve__actions">
+          <Button
+            as={Link}
+            to={`/officer/complaints/${complaint.id}`}
+            variant="secondary"
+            size="md"
+          >
+            {t('common.cancel')}
+          </Button>
+          <Button
+            type="submit"
+            variant="cta"
+            size="lg"
+            loading={submitting}
+            disabled={!canSubmit}
+            iconStart="check"
+          >
+            {t('officerResolve.submitButton')}
+          </Button>
+        </div>
+      </form>
+
+      <aside className="officer-resolve__aside">
+        <div className="officer-resolve__preview-panel">
+          <h2 className="officer-resolve__section-title">{t('officerResolve.previewTitle')}</h2>
+          <p className="officer-resolve__preview-subtitle">{t('officerResolve.previewSubtitle')}</p>
+          {description.trim() || previewEvidence.length || actionPerformed.trim() ? (
+            <ResolutionCard
+              description={description.trim()}
+              actionsPerformed={actionPerformed.trim() ? [actionPerformed.trim()] : []}
+              evidence={previewEvidence}
+              timestamp={completionAt ? new Date(completionAt).toISOString() : null}
+            />
+          ) : (
+            <p className="officer-resolve__preview-empty">{t('officerResolve.previewEmpty')}</p>
+          )}
+        </div>
+
+        <div className="officer-resolve__location-panel">
+          <h2 className="officer-resolve__section-title">{t('officerResolve.locationLabel')}</h2>
+          <p className="officer-resolve__location-text" dir="auto">
+            {locationText}
+          </p>
+          {hasCoords ? (
+            <Suspense fallback={<Skeleton height="10rem" />}>
+              <LeafletMapPane
+                lat={complaint.location.lat}
+                lng={complaint.location.lng}
+                ariaLabel={t('officerResolve.locationLabel')}
+              />
+            </Suspense>
+          ) : null}
+        </div>
+      </aside>
     </div>
   );
 }

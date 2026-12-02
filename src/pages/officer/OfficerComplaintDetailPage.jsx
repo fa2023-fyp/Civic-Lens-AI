@@ -14,7 +14,6 @@ import { StatusBadge } from '../../components/complaint/StatusBadge.jsx';
 import { StatusTimeline } from '../../components/complaint/StatusTimeline.jsx';
 import { Badge } from '../../components/ui/Badge/Badge.jsx';
 import { Button } from '../../components/ui/Button/Button.jsx';
-import { Card } from '../../components/ui/Card/Card.jsx';
 import { ErrorState } from '../../components/ui/ErrorState/ErrorState.jsx';
 import { Icon } from '../../components/ui/Icon/Icon.jsx';
 import { InlineAlert } from '../../components/ui/InlineAlert/InlineAlert.jsx';
@@ -489,22 +488,22 @@ export default function OfficerComplaintDetailPage() {
           </div>
 
           <div className="officer-complaint__panel anim-fade-up" style={stagger(3)}>
-            <Card className="officer-complaint__entity-card">
+            <div className="officer-complaint__entity-panel">
               <EntityChips
                 originalText={complaint.originalText}
                 entities={entities}
                 title={t('officerComplaint.entitiesTitle')}
               />
-            </Card>
+            </div>
           </div>
 
           <div className="officer-complaint__panel anim-fade-up" style={stagger(4)}>
-            <Card className="officer-complaint__attachments-card">
+            <div className="officer-complaint__attachments-panel">
               <h2 className="officer-complaint__section-title">
                 {t('officerComplaint.attachmentsTitle')}
               </h2>
               <AttachmentGallery attachments={attachments} />
-            </Card>
+            </div>
           </div>
         </section>
 
@@ -576,7 +575,7 @@ export default function OfficerComplaintDetailPage() {
           aria-label={t('officerWorkspace.rightZoneTitle')}
         >
           <div className="officer-complaint__panel anim-fade-up" style={stagger(3)}>
-            <Card className="officer-complaint__map-card">
+            <div className="officer-complaint__map-panel">
               <h2 className="officer-complaint__section-title">{t('officerWorkspace.mapTitle')}</h2>
               {hasCoords ? (
                 <Suspense fallback={<Skeleton height="12rem" />}>
@@ -591,11 +590,11 @@ export default function OfficerComplaintDetailPage() {
                   {complaint.locality || complaint.location?.locality || t('officerWorkspace.mapNoPin')}
                 </p>
               )}
-            </Card>
+            </div>
           </div>
 
           <div className="officer-complaint__panel anim-fade-up" style={stagger(4)}>
-            <Card className="officer-complaint__sla-card">
+            <div className="officer-complaint__sla-panel">
               <h2 className="officer-complaint__section-title">{t('officerWorkspace.slaTitle')}</h2>
               <SLACountdown
                 dueDate={workspace?.sla?.dueAt}
@@ -612,11 +611,11 @@ export default function OfficerComplaintDetailPage() {
                 method={riskMethod}
                 loading={!workspace}
               />
-            </Card>
+            </div>
           </div>
 
           <div className="officer-complaint__panel anim-fade-up" style={stagger(5)}>
-            <Card className="officer-complaint__similar-card">
+            <div className="officer-complaint__similar-panel">
               <SimilarComplaints
                 items={similarItems}
                 title={t('ai.similar.title')}
@@ -637,11 +636,11 @@ export default function OfficerComplaintDetailPage() {
                   </Link>
                 </div>
               ) : null}
-            </Card>
+            </div>
           </div>
 
           <div className="officer-complaint__panel anim-fade-up" style={stagger(6)}>
-            <Card className="officer-complaint__timeline-card">
+            <div className="officer-complaint__timeline-panel">
               <h2 className="officer-complaint__section-title">
                 {t('officerWorkspace.activityTitle')}
               </h2>
@@ -671,7 +670,7 @@ export default function OfficerComplaintDetailPage() {
                   </ul>
                 )}
               </div>
-            </Card>
+            </div>
           </div>
         </section>
       </div>
@@ -680,7 +679,7 @@ export default function OfficerComplaintDetailPage() {
         <p className="officer-action-bar__note">{t('officerWorkspace.noResolveNote')}</p>
         <div className="officer-action-bar__actions">
           {canAccept ? (
-            <Button variant="secondary" size="sm" iconStart="check" onClick={handleAccept}>
+            <Button variant="cta" size="sm" iconStart="check" onClick={handleAccept}>
               {t('officerWorkspace.accept')}
             </Button>
           ) : null}

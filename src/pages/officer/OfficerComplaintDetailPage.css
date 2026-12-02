@@ -93,7 +93,7 @@
 
 .officer-complaint__zone {
   display: grid;
-  gap: var(--space-3);
+  gap: var(--space-4);
   min-inline-size: 0;
 }
 
@@ -110,6 +110,8 @@
   margin: 0;
   font-size: var(--text-lg);
   font-weight: 800;
+  padding-block-end: var(--space-2);
+  border-block-end: 1px solid var(--border);
 }
 
 .officer-complaint__section-subtitle {
@@ -118,17 +120,17 @@
   font-size: var(--text-sm);
 }
 
-.officer-complaint__entity-card,
-.officer-complaint__attachments-card,
-.officer-complaint__map-card,
-.officer-complaint__sla-card,
-.officer-complaint__similar-card,
-.officer-complaint__timeline-card {
+.officer-complaint__entity-panel,
+.officer-complaint__attachments-panel,
+.officer-complaint__map-panel,
+.officer-complaint__sla-panel,
+.officer-complaint__similar-panel,
+.officer-complaint__timeline-panel {
   display: grid;
   gap: var(--space-3);
 }
 
-.officer-complaint__map-card .location-picker__map-canvas {
+.officer-complaint__map-panel .location-picker__map-canvas {
   block-size: 12rem;
   border-radius: var(--radius-md);
   overflow: hidden;
@@ -190,7 +192,7 @@
 .officer-complaint__comment {
   display: grid;
   gap: var(--space-1);
-  padding: var(--space-2);
+  padding: var(--space-3);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   background: var(--surface);
@@ -220,13 +222,10 @@
   inset-block-end: 0;
   z-index: 20;
   display: grid;
-  gap: var(--space-2);
+  gap: var(--space-3);
   padding: var(--space-3);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  background: color-mix(in srgb, var(--surface) 92%, transparent);
-  backdrop-filter: blur(8px);
-  box-shadow: var(--shadow-lg);
+  border-block-start: 1px solid var(--border);
+  background: var(--surface);
 }
 
 .officer-action-bar__note {
@@ -240,12 +239,13 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2);
+  justify-content: flex-end;
 }
 
-@media (min-width: 60rem) {
+@media (min-width: 48rem) {
   .officer-complaint__zones {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-5);
+    gap: var(--space-6);
   }
 
   .officer-complaint__zone--right {
@@ -260,9 +260,10 @@
   }
 }
 
-@media (min-width: 80rem) {
+@media (min-width: 90rem) {
   .officer-complaint__zones {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-6);
   }
 
   .officer-complaint__zone--right {

@@ -60,41 +60,35 @@
   color: var(--text-muted);
 }
 
-.officer-resolve__grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-4);
-  align-items: start;
-}
-
-.officer-resolve__form-card {
-  display: grid;
-}
-
 .officer-resolve__form {
   display: grid;
-  gap: var(--space-4);
+  gap: var(--space-5);
 }
 
-.officer-resolve__evidence {
+.officer-resolve__section {
   display: grid;
   gap: var(--space-3);
-  margin: 0;
-  padding: var(--space-3);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
+  padding-block-end: var(--space-4);
+  border-block-end: 1px solid var(--border);
 }
 
-.officer-resolve__evidence-legend {
-  padding-inline: var(--space-1);
-  font-weight: 700;
-  font-size: var(--text-sm);
+.officer-resolve__section-title {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: 800;
+  padding-block-end: var(--space-2);
+  border-block-end: 1px solid var(--border);
 }
 
 .officer-resolve__evidence-hint {
   margin: 0;
   color: var(--text-muted);
   font-size: var(--text-xs);
+}
+
+.officer-resolve__evidence-uploads {
+  display: grid;
+  gap: var(--space-4);
 }
 
 .officer-resolve__field-error {
@@ -122,6 +116,8 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
+  justify-content: flex-end;
+  padding-block-start: var(--space-2);
 }
 
 .officer-resolve__aside {
@@ -129,13 +125,17 @@
   gap: var(--space-4);
 }
 
-.officer-resolve__location-card,
-.officer-resolve__preview-card {
+.officer-resolve__preview-panel,
+.officer-resolve__location-panel {
   display: grid;
   gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
 }
 
-.officer-resolve__location-card .location-picker__map-canvas {
+.officer-resolve__location-panel .location-picker__map-canvas {
   block-size: 10rem;
   border-radius: var(--radius-md);
   overflow: hidden;
@@ -144,12 +144,6 @@
 .officer-resolve__location-text {
   margin: 0;
   font-weight: 600;
-}
-
-.officer-resolve__section-title {
-  margin: 0;
-  font-size: var(--text-lg);
-  font-weight: 800;
 }
 
 .officer-resolve__preview-subtitle {
@@ -166,9 +160,17 @@
 }
 
 @media (min-width: 60rem) {
-  .officer-resolve__grid {
+  .officer-resolve {
     grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-    gap: var(--space-5);
+    gap: var(--space-6);
+    align-items: start;
+  }
+
+  .officer-resolve__aside {
+    position: sticky;
+    inset-block-start: var(--space-6);
+    max-block-size: calc(100vh - 2 * var(--space-6));
+    overflow-y: auto;
   }
 }
 

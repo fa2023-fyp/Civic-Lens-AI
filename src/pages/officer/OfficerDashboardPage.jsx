@@ -6,13 +6,11 @@ import { StatusBadge } from '../../components/complaint/StatusBadge.jsx';
 import { UrgencyBadge } from '../../components/complaint/UrgencyBadge.jsx';
 import { Badge } from '../../components/ui/Badge/Badge.jsx';
 import { Button } from '../../components/ui/Button/Button.jsx';
-import { Card } from '../../components/ui/Card/Card.jsx';
 import { Checkbox } from '../../components/ui/Checkbox/Checkbox.jsx';
 import { DataTable } from '../../components/ui/DataTable/DataTable.jsx';
 import { EmptyState } from '../../components/ui/EmptyState/EmptyState.jsx';
 import { ErrorState } from '../../components/ui/ErrorState/ErrorState.jsx';
 import { Icon } from '../../components/ui/Icon/Icon.jsx';
-import { KPITile } from '../../components/ui/KPITile/KPITile.jsx';
 import { Pagination } from '../../components/ui/Pagination/Pagination.jsx';
 import { SearchInput } from '../../components/ui/SearchInput/SearchInput.jsx';
 import { Select } from '../../components/ui/Select/Select.jsx';
@@ -311,33 +309,29 @@ export default function OfficerDashboardPage() {
         <p className="officer-dashboard__subtitle">{t('officerDashboard.subtitle')}</p>
       </header>
 
-      <section className="officer-dashboard__kpis" aria-label={t('officerDashboard.title')}>
-        <KPITile
-          label={t('officerDashboard.kpiAssigned')}
-          value={isLoading ? '—' : formatNumber(kpis.assigned)}
-          demoDataLabel={demoLabel}
-        />
-        <KPITile
-          label={t('officerDashboard.kpiDueToday')}
-          value={isLoading ? '—' : formatNumber(kpis.dueToday)}
-          deltaTone="warning"
-          demoDataLabel={demoLabel}
-        />
-        <KPITile
-          label={t('officerDashboard.kpiOverdue')}
-          value={isLoading ? '—' : formatNumber(kpis.overdue)}
-          deltaTone="danger"
-          demoDataLabel={demoLabel}
-        />
-        <KPITile
-          label={t('officerDashboard.kpiAwaitingVerification')}
-          value={isLoading ? '—' : formatNumber(kpis.awaitingVerification)}
-          demoDataLabel={demoLabel}
-        />
-      </section>
+      <div className="officer-dashboard__kpi-strip" aria-label={t('officerDashboard.kpiStripLabel')}>
+        <div className="officer-dashboard__kpi">
+          <dt className="officer-dashboard__kpi-label">{t('officerDashboard.kpiAssigned')}</dt>
+          <dd className="officer-dashboard__kpi-value">{isLoading ? '—' : formatNumber(kpis.assigned)}</dd>
+        </div>
+        <div className="officer-dashboard__kpi-divider" aria-hidden="true"></div>
+        <div className="officer-dashboard__kpi">
+          <dt className="officer-dashboard__kpi-label">{t('officerDashboard.kpiDueToday')}</dt>
+          <dd className="officer-dashboard__kpi-value">{isLoading ? '—' : formatNumber(kpis.dueToday)}</dd>
+        </div>
+        <div className="officer-dashboard__kpi-divider" aria-hidden="true"></div>
+        <div className="officer-dashboard__kpi">
+          <dt className="officer-dashboard__kpi-label">{t('officerDashboard.kpiOverdue')}</dt>
+          <dd className="officer-dashboard__kpi-value">{isLoading ? '—' : formatNumber(kpis.overdue)}</dd>
+        </div>
+        <div className="officer-dashboard__kpi-divider" aria-hidden="true"></div>
+        <div className="officer-dashboard__kpi">
+          <dt className="officer-dashboard__kpi-label">{t('officerDashboard.kpiAwaitingVerification')}</dt>
+          <dd className="officer-dashboard__kpi-value">{isLoading ? '—' : formatNumber(kpis.awaitingVerification)}</dd>
+        </div>
+      </div>
 
-      <Card className="officer-dashboard__toolbar">
-        <div className="officer-dashboard__filters">
+<div className="officer-dashboard__filters">
           <SearchInput
             ref={searchInputRef}
             id="officer-search"
@@ -410,7 +404,6 @@ export default function OfficerDashboardPage() {
             </Button>
           ) : null}
         </div>
-      </Card>
 
       {status === 'error' ? (
         <ErrorState
