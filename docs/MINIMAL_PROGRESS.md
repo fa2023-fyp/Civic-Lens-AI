@@ -35,8 +35,12 @@
 31. [x] Item 31
 32. [x] Item 32
 33. [x] Item 33
-34. [ ] Item 34
+34. [x] Item 34
 
 ## Notes
+
+- Visual refinement only; no behaviour changes.
+
+## Final audit (placeholder)
 
 - Visual refinement only; no behaviour changes.
