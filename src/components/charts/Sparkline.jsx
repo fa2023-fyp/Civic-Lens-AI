@@ -1,5 +1,6 @@
 import { Line, LineChart, ResponsiveContainer } from 'recharts';
 import { SkeletonChart } from '../ui/SkeletonChart/SkeletonChart.jsx';
+import './Charts.css';
 
 export function Sparkline({ data = [], loading = false, height = 40, dataKey = 'value' }) {
   if (loading) return <SkeletonChart height={height} />;

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { SkeletonChart } from '../ui/SkeletonChart/SkeletonChart.jsx';
+import './Charts.css';
 
 export function Histogram({ data = [], loading = false, height = 240, xKey = 'bin', yKey = 'count' }) {
   const [showTable, setShowTable] = useState(false);

@@ -1,0 +1,113 @@
+.charts-line-trend,
+.charts-bar-compare,
+.charts-donut-share,
+.charts-histogram,
+.charts-department-workload {
+  inline-size: 100%;
+}
+
+.charts-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-block-end: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-2);
+  background: var(--surface);
+  color: var(--text);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+}
+
+.charts-toggle:hover {
+  border-color: var(--brand);
+  background: color-mix(in srgb, var(--brand-soft) 40%, transparent);
+}
+
+.charts-toggle:focus-visible {
+  outline: var(--focus-width) solid var(--brand-600);
+  outline-offset: var(--focus-offset);
+}
+
+.charts-table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+.charts-table th,
+.charts-table td {
+  padding: var(--space-2) var(--space-3);
+  text-align: start;
+  border-block-end: 1px solid var(--border);
+}
+
+.charts-table th {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  background: var(--surface);
+}
+
+.charts-table tbody tr:hover {
+  background: var(--surface-muted);
+}
+
+.charts-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 12rem;
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+
+.charts-sparkline {
+  inline-size: 100%;
+}
+
+.charts-department-workload {
+  min-inline-size: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .recharts-line,
+  .recharts-bar-rectangle,
+  .recharts-pie-sector {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .charts-toggle {
+    border-color: var(--border);
+    background: var(--surface);
+    color: var(--text);
+  }
+
+  .charts-toggle:hover {
+    border-color: var(--brand);
+    background: color-mix(in srgb, var(--brand-soft) 20%, transparent);
+  }
+
+  .charts-table th {
+    background: var(--surface);
+    color: var(--text-muted);
+  }
+
+  .charts-table tbody tr:hover {
+    background: var(--surface-muted);
+  }
+}
+
+[dir="rtl"] .charts-table th,
+[dir="rtl"] .charts-table td {
+  text-align: end;
+}

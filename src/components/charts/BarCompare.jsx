@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { SkeletonChart } from '../ui/SkeletonChart/SkeletonChart.jsx';
+import './Charts.css';
 
 function isRtl() { return typeof document !== 'undefined' && document.documentElement.dir === 'rtl'; }
 

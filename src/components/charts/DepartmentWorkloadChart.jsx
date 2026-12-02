@@ -7,6 +7,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
+import './Charts.css';
 
 export function DepartmentWorkloadChart({ data = [], height = 260, valueLabel }) {
   return (

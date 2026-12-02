@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from 'recharts';
 import { SkeletonChart } from '../ui/SkeletonChart/SkeletonChart.jsx';
+import './Charts.css';
 
 const COLORS = ['#059669', '#10B981', '#34D399', '#6EE7B7', '#A7F3D0', '#4F46E5'];
 
