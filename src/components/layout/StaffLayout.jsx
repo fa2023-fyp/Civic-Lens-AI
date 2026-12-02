@@ -9,6 +9,7 @@ import { Breadcrumb } from '../ui/Breadcrumb/Breadcrumb.jsx';
 import { Icon } from '../ui/Icon/Icon.jsx';
 import { IconButton } from '../ui/IconButton/IconButton.jsx';
 import { Kbd } from '../ui/Kbd/Kbd.jsx';
+import { Menu } from '../ui/Menu/Menu.jsx';
 import { Modal } from '../ui/Modal/Modal.jsx';
 import { SearchInput } from '../ui/SearchInput/SearchInput.jsx';
 import { useToast } from '../ui/ToastProvider/ToastProvider.jsx';
@@ -74,26 +75,33 @@ function ProfileMenu({ role, user, onLogout }) {
 function NotificationMenu({ open, onToggle }) {
   const { t } = useI18n();
 
+  const notificationItems = [
+    { id: 'n1', label: 'Complaint assigned — C-1240', icon: 'check-circle' },
+    { id: 'n2', label: 'SLA warning — C-1235', icon: 'alert-triangle' },
+    { id: 'n3', label: 'New comment — C-1230', icon: 'message-square' },
+    { id: 'n4', label: 'Escalation triggered — C-1220', icon: 'alert-triangle' },
+    { id: 'n5', label: 'Resolution submitted — C-1215', icon: 'check-circle' },
+  ];
+
   return (
     <div className="staff-layout__notification">
-      <IconButton
-        icon="bell"
-        aria-label={t('layouts.staff.notifications')}
-        aria-expanded={open}
-        aria-controls="staff-notifications-panel"
-        onClick={onToggle}
+      <Menu
+        label={t('layouts.staff.notifications')}
+        trigger={
+          <IconButton
+            icon="bell"
+            aria-label={t('layouts.staff.notifications')}
+            aria-expanded={open}
+            onClick={onToggle}
+          />
+        }
+        items={notificationItems.map((item) => ({
+          ...item,
+          onSelect: () => {},
+        }))}
+        className="staff-layout__notification-menu"
       />
       <span className="staff-layout__notification-badge" aria-hidden="true" />
-      {open ? (
-        <section
-          id="staff-notifications-panel"
-          className="staff-layout__notification-panel"
-          aria-label={t('layouts.staff.notifications')}
-        >
-          <h2>{t('layouts.staff.notifications')}</h2>
-          <p>{t('layouts.staff.notificationsEmpty')}</p>
-        </section>
-      ) : null}
     </div>
   );
 }
@@ -130,7 +138,6 @@ export function StaffLayout({ children, role }) {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
   const [shortcutsOpen, setShortcutsOpen] = useState(false);
-  const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [searchValue, setSearchValue] = useState('');
   const generatedId = `staff-search-${useId()}`;
   const sidebarRef = useRef(null);
@@ -221,10 +228,7 @@ export function StaffLayout({ children, role }) {
             <Kbd>/</Kbd>
           </div>
           <div className="staff-layout__tools">
-            <NotificationMenu
-              open={notificationsOpen}
-              onToggle={() => setNotificationsOpen((value) => !value)}
-            />
+            <NotificationMenu />
             <ProfileMenu role={role} user={user} onLogout={handleLogout} />
             <IconButton
               icon="help"
