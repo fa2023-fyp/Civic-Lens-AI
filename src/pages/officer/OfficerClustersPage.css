@@ -43,6 +43,10 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
 }
 
 .officer-clusters__grid {
@@ -174,19 +178,25 @@
   min-inline-size: 0;
 }
 
-.officer-clusters__members-card,
-.officer-clusters__duplicates-card,
-.officer-clusters__map-card,
-.officer-clusters__timeline-card,
-.officer-clusters__actions-card {
+.officer-clusters__members-panel,
+.officer-clusters__duplicates-panel,
+.officer-clusters__map-panel,
+.officer-clusters__timeline-panel,
+.officer-clusters__actions-panel {
   display: grid;
   gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
 }
 
 .officer-clusters__section-title {
   margin: 0;
   font-size: var(--text-lg);
   font-weight: 800;
+  padding-block-end: var(--space-3);
+  border-block-end: 1px solid var(--border);
 }
 
 .officer-clusters__muted {
@@ -197,7 +207,7 @@
 
 .officer-clusters__member-list {
   display: grid;
-  gap: var(--space-2);
+  gap: 0;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -209,9 +219,12 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
-  padding: var(--space-2);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
+  padding: var(--space-2) var(--space-3);
+  border-block-end: 1px solid var(--border);
+}
+
+.officer-clusters__member:last-child {
+  border-block-end: none;
 }
 
 .officer-clusters__member-link {
@@ -231,7 +244,7 @@
   font-size: var(--text-sm);
 }
 
-.officer-clusters__map-card .location-picker__map-canvas {
+.officer-clusters__map-panel .location-picker__map-canvas {
   block-size: 12rem;
   border-radius: var(--radius-md);
   overflow: hidden;
@@ -243,7 +256,7 @@
   gap: var(--space-2);
   padding: var(--space-4);
   block-size: 12rem;
-  border: 1px dashed var(--border);
+  border: 1px solid var(--border);
   border-radius: var(--radius-md);
   color: var(--text-muted);
   text-align: center;

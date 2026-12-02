@@ -3,12 +3,10 @@ import { DemoDataBadge } from '../../components/complaint/DemoDataBadge.jsx';
 import { StatusBadge } from '../../components/complaint/StatusBadge.jsx';
 import { Badge } from '../../components/ui/Badge/Badge.jsx';
 import { Button } from '../../components/ui/Button/Button.jsx';
-import { Card } from '../../components/ui/Card/Card.jsx';
 import { ConfirmDialog } from '../../components/ui/ConfirmDialog/ConfirmDialog.jsx';
 import { EmptyState } from '../../components/ui/EmptyState/EmptyState.jsx';
 import { ErrorState } from '../../components/ui/ErrorState/ErrorState.jsx';
 import { Icon } from '../../components/ui/Icon/Icon.jsx';
-import { InlineAlert } from '../../components/ui/InlineAlert/InlineAlert.jsx';
 import { Select } from '../../components/ui/Select/Select.jsx';
 import { Skeleton } from '../../components/ui/Skeleton/Skeleton.jsx';
 import { SkeletonCard } from '../../components/ui/SkeletonCard/SkeletonCard.jsx';
@@ -259,17 +257,19 @@ export default function ReviewQueuePage() {
         </div>
       </header>
 
-      <InlineAlert tone="info" title={t('reviewQueue.noteTitle')}>
-        {t('reviewQueue.slaNote')}
-      </InlineAlert>
-
       {over24h.length ? (
-        <InlineAlert tone="warning" title={t('reviewQueue.alertTitle')}>
-          {t('reviewQueue.alertBody', { count: over24h.length })}
-        </InlineAlert>
+        <div className="review-queue__alert" role="alert">
+          <Icon name="alarm" size={16} aria-hidden="true" />
+          <span>{t('reviewQueue.alertBody', { count: over24h.length })}</span>
+          <Button variant="ghost" size="sm" onClick={() => {}}>{t('reviewQueue.viewOverdue')}</Button>
+        </div>
       ) : null}
 
-      {rows.length === 0 ? (
+      <div className="review-queue__note" role="note">
+        {t('reviewQueue.slaNote')}
+      </div>
+
+{rows.length === 0 ? (
         <EmptyState
           title={t('reviewQueue.queueClear')}
           text={t('reviewQueue.queueClearBody')}
@@ -374,7 +374,7 @@ export default function ReviewQueuePage() {
             </table>
           </div>
 
-          <Card className="review-queue__side">
+          <aside className="review-queue__side" aria-label={t('reviewQueue.sidePanelTitle')}>
             <h2 className="review-queue__side-title">{t('reviewQueue.sidePanelTitle')}</h2>
             {selected && aiValues ? (
               <>
@@ -396,10 +396,10 @@ export default function ReviewQueuePage() {
                         {field === 'category'
                           ? categoryName(aiValues.category)
                           : field === 'department'
-                            ? departmentName(aiValues.department)
-                            : field === 'language'
-                              ? t(`complaintText.language.${languageLabel(aiValues.language)}`)
-                              : t(`complaintUrgency.${aiValues.urgency}`)}
+                          ? departmentName(aiValues.department)
+                          : field === 'language'
+                          ? t(`complaintText.language.${languageLabel(aiValues.language)}`)
+                          : t(`complaintUrgency.${aiValues.urgency}`)}
                       </span>
                       <Select
                         id={`review-correction-${field}`}
@@ -430,7 +430,7 @@ export default function ReviewQueuePage() {
             ) : (
               <p className="review-queue__side-empty">{t('reviewQueue.noSelection')}</p>
             )}
-          </Card>
+          </aside>
         </div>
       )}
 

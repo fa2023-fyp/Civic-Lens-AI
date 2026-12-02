@@ -4,7 +4,6 @@ import { SimilarComplaints } from '../../components/ai/SimilarComplaints.jsx';
 import { StatusTimeline } from '../../components/complaint/StatusTimeline.jsx';
 import { Badge } from '../../components/ui/Badge/Badge.jsx';
 import { Button } from '../../components/ui/Button/Button.jsx';
-import { Card } from '../../components/ui/Card/Card.jsx';
 import { Checkbox } from '../../components/ui/Checkbox/Checkbox.jsx';
 import { ErrorState } from '../../components/ui/ErrorState/ErrorState.jsx';
 import { Icon } from '../../components/ui/Icon/Icon.jsx';
@@ -315,7 +314,7 @@ export default function OfficerClusterDetailPage() {
 
       <div className="officer-clusters__detail-grid">
         <div className="officer-clusters__detail-main">
-          <Card className="officer-clusters__members-card">
+          <div className="officer-clusters__members-panel">
             <h2 className="officer-clusters__section-title">{t('clusters.membersTitle')}</h2>
             {members.length === 0 ? (
               <p className="officer-clusters__muted">{t('clusters.membersEmpty')}</p>
@@ -332,20 +331,20 @@ export default function OfficerClusterDetailPage() {
                 ))}
               </ul>
             )}
-          </Card>
+          </div>
 
-          <Card className="officer-clusters__duplicates-card">
+          <div className="officer-clusters__duplicates-panel">
             <SimilarComplaints
               items={duplicateItems}
               title={t('clusters.duplicatesTitle')}
               onConfirmDuplicate={handleDuplicateConfirm}
               onRejectDuplicate={handleDuplicateReject}
             />
-          </Card>
+          </div>
         </div>
 
         <div className="officer-clusters__detail-aside">
-          <Card className="officer-clusters__map-card">
+          <div className="officer-clusters__map-panel">
             <h2 className="officer-clusters__section-title">{t('clusters.extentTitle')}</h2>
             {centroid && !mapDown ? (
               <MapBoundary fallback={mapFallback}>
@@ -364,25 +363,25 @@ export default function OfficerClusterDetailPage() {
             <p className="officer-clusters__muted">
               {t('clusters.extentMeta', { count: coords.length, area: cluster.area || cluster.locality || '—' })}
             </p>
-          </Card>
+          </div>
 
-          <Card className="officer-clusters__timeline-card">
+          <div className="officer-clusters__timeline-panel">
             <h2 className="officer-clusters__section-title">{t('clusters.timelineTitle')}</h2>
             <StatusTimeline steps={timelineSteps} />
-          </Card>
+          </div>
 
-          <Card className="officer-clusters__actions-card">
+          <div className="officer-clusters__actions-panel">
             <h2 className="officer-clusters__section-title">{t('clusters.actionsTitle')}</h2>
             <p className="officer-clusters__muted">{t('clusters.humanActionsNote')}</p>
             <div className="officer-clusters__action-buttons">
-              <Button variant="secondary" size="sm" iconStart="layers" onClick={openMerge}>
+              <Button variant="ghost" size="sm" iconStart="layers" onClick={openMerge}>
                 {t('clusters.merge')}
               </Button>
-              <Button variant="secondary" size="sm" iconStart="layers" onClick={openSplit}>
+              <Button variant="ghost" size="sm" iconStart="layers" onClick={openSplit}>
                 {t('clusters.split')}
               </Button>
             </div>
-          </Card>
+          </div>
         </div>
       </div>
 

@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { ClusterCard } from '../../components/ai/ClusterCard.jsx';
 import { Badge } from '../../components/ui/Badge/Badge.jsx';
 import { Button } from '../../components/ui/Button/Button.jsx';
-import { Card } from '../../components/ui/Card/Card.jsx';
 import { EmptyState } from '../../components/ui/EmptyState/EmptyState.jsx';
 import { ErrorState } from '../../components/ui/ErrorState/ErrorState.jsx';
 import { Input } from '../../components/ui/Input/Input.jsx';
@@ -97,7 +96,7 @@ export default function OfficerClustersPage() {
         </div>
       </header>
 
-      <Card className="officer-clusters__filters">
+      <div className="officer-clusters__filters">
         <Input
           id="clusters-search"
           leadingIcon="search"
@@ -113,7 +112,7 @@ export default function OfficerClustersPage() {
           value={category}
           onChange={(event) => setCategory(event.target.value)}
         />
-      </Card>
+      </div>
 
       {status === 'loading' || status === 'idle' ? (
         <div className="officer-clusters__grid" aria-busy="true">

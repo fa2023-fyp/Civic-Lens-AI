@@ -26,7 +26,7 @@
 22. [x] Item 22
 23. [x] Item 23
 24. [x] Item 24
-25. [ ] Item 25
+25. [x] Item 25
 26. [ ] Item 26
 27. [ ] Item 27
 28. [ ] Item 28
