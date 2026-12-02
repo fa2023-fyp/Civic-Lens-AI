@@ -30,7 +30,7 @@
 26. [x] Item 26
 27. [x] Item 27
 28. [x] Item 28
-29. [ ] Item 29
+29. [x] Item 29
 30. [ ] Item 30
 31. [ ] Item 31
 32. [ ] Item 32
