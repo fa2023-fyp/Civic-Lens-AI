@@ -142,7 +142,7 @@ export function PillNav({
       link.dataset.active = String(active);
       activeTweenRefs.current[index]?.kill();
       activeTweenRefs.current[index] = gsap.to(link, {
-        color: active ? 'var(--brand-strong)' : 'var(--emerald-900)',
+        color: active ? 'var(--cl-emerald)' : 'var(--cl-text-dark)',
         duration: reducedMotion ? 0.12 : 0.18,
         ease: 'power1.out',
         overwrite: true,
@@ -162,7 +162,11 @@ export function PillNav({
 
     activeTweenRefs.current[index]?.kill();
     activeTweenRefs.current[index] = gsap.to(link, {
-      color: hovered ? '#ffffff' : link.dataset.active === 'true' ? 'var(--brand-strong)' : 'var(--emerald-900)',
+      color: hovered
+        ? 'var(--cl-cream)'
+        : link.dataset.active === 'true'
+          ? 'var(--cl-emerald)'
+          : 'var(--cl-text-dark)',
       duration: reducedMotion ? 0.12 : 0.18,
       ease: 'power1.out',
       overwrite: true,
@@ -286,12 +290,29 @@ export function PillNav({
 
 const styles = `
 .pill-nav {
+  --cl-teal-950: #0a2a2b;
+  --cl-cream: #eef5f0;
+  --cl-body: rgb(238 245 240 / 70%);
+  --cl-meta: rgb(238 245 240 / 60%);
+  --cl-mint: #4fd1c5;
+  --cl-surface-light: #f7f9f8;
+  --cl-text-dark: #0f172a;
+  --cl-emerald: #047857;
+  --white: var(--cl-surface-light);
+  --surface: var(--cl-teal-950);
+  --text: var(--cl-text-dark);
+  --text-muted: var(--cl-meta);
+  --hairline: color-mix(in srgb, var(--cl-cream) 12%, transparent);
+  --brand-soft: color-mix(in srgb, var(--cl-cream) 8%, transparent);
+  --brand-strong: var(--cl-cream);
+  --emerald-600: var(--cl-mint);
+  --shadow-focus-glow: 0 0 0 4px color-mix(in srgb, var(--cl-mint) 22%, transparent);
   position: sticky;
   z-index: var(--z-overlay);
   inset-block-start: var(--space-3);
   margin: var(--space-3) auto 0;
   padding-inline: var(--gutter);
-  color: var(--emerald-900);
+  color: var(--cl-cream);
   font-family: var(--font-sans);
 }
 .pill-nav a::after { display: none; }
@@ -306,7 +327,7 @@ const styles = `
   border: 1px solid var(--hairline);
   border-radius: var(--radius-pill);
   padding: 0.375rem 0.5rem 0.375rem 1rem;
-  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  background: var(--cl-teal-950);
   backdrop-filter: blur(12px);
 }
 .pill-nav__brand-links { display: flex; min-inline-size: 0; align-items: center; gap: 1rem; }
@@ -315,7 +336,7 @@ const styles = `
   flex: 0 0 auto;
   align-items: center;
   gap: 0.5rem;
-  color: var(--emerald-900);
+  color: var(--cl-cream);
   font-weight: 700;
   white-space: nowrap;
 }
@@ -325,7 +346,7 @@ const styles = `
   border: 1px solid var(--hairline);
   border-radius: var(--radius-pill);
   padding: 0.125rem 0.4rem;
-  color: var(--text-muted);
+  color: var(--cl-meta);
   font-size: 0.625rem;
   font-weight: 500;
 }
@@ -352,7 +373,7 @@ const styles = `
 }
 .pill-nav__link:hover,
 .pill-nav__link:focus-visible { box-shadow: 0 0 0 2px var(--emerald-600); outline: none; }
-.pill-nav__link.is-active:not(:hover, :focus-visible) { background: var(--emerald-50); }
+.pill-nav__link.is-active:not(:hover, :focus-visible) { background: var(--white); }
 .pill-nav__circle {
   position: absolute;
   z-index: -1;
@@ -363,7 +384,7 @@ const styles = `
   margin-block-start: -1.25rem;
   margin-inline-start: -1.25rem;
   border-radius: 50%;
-  background: var(--emerald-900);
+  background: var(--cl-teal-950);
   pointer-events: none;
 }
 .pill-nav__link-label { position: relative; z-index: 1; }
@@ -378,14 +399,14 @@ const styles = `
   border: 1px solid var(--hairline);
   border-radius: var(--radius-pill);
   padding: 0.625rem 1rem;
-  background: var(--white);
-  color: var(--text);
+  background: transparent;
+  color: var(--cl-body);
   font-size: 0.9375rem;
   font-weight: 600;
   text-decoration: none;
 }
 .pill-nav__mobile-link:hover,
-.pill-nav__mobile-link.is-active { border-color: var(--emerald-600); color: var(--brand-strong); }
+.pill-nav__mobile-link.is-active { border-color: var(--emerald-600); color: var(--cl-cream); }
 .pill-nav__mobile-actions { display: grid; gap: 0.625rem; padding-block-start: 0.75rem; }
 .pill-nav--reduced-motion .pill-nav__circle { display: none; }
 @media (max-width: 63.999rem) {
@@ -402,8 +423,8 @@ const styles = `
     place-items: center;
     border: 1px solid var(--hairline);
     border-radius: 50%;
-    background: var(--white);
-    color: var(--brand-strong);
+    background: var(--cl-teal-950);
+    color: var(--cl-cream);
   }
   .pill-nav__menu-toggle:focus-visible { outline: 2px solid var(--emerald-600); outline-offset: 2px; }
   .pill-nav__menu-icon { display: grid; gap: 4px; }
