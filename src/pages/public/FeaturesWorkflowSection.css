@@ -74,7 +74,7 @@
 }
 
 .features-workflow__row--intelligence h3 {
-  color: #a7f3d0;
+  color: var(--cl-ai-tint);
 }
 
 .features-workflow__row ol {
@@ -147,7 +147,7 @@
 }
 
 .features-workflow__row--intelligence li:not(:last-child)::after {
-  color: #a7f3d0;
+  color: var(--cl-ai-tint);
 }
 
 .features-workflow__row ol:dir(rtl) li:not(:last-child)::after {
