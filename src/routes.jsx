@@ -3,6 +3,7 @@ import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { ErrorBoundary } from './components/guards/ErrorBoundary.jsx';
 import { RoleGuard } from './components/guards/RoleGuard.jsx';
 import { AppShell } from './components/layout/AppShell.jsx';
+import { DashboardLayout } from './components/dashboard/DashboardLayout.jsx';
 import { AuthLayout } from './components/layout/AuthLayout.jsx';
 import { CitizenLayout } from './components/layout/CitizenLayout.jsx';
 import { PublicLayout } from './components/layout/PublicLayout.jsx';
@@ -313,6 +314,15 @@ export function RouteView() {
   const markSuspensePending = useCallback((pending) => setSuspenseLoading(pending), []);
   const isPublicRoute = !/^\/(citizen|officer|supervisor|admin|dev)(\/|$)/.test(location.pathname);
   const firstPathSegment = location.pathname.split('/')[1];
+  const dashboardRoles = {
+    '/citizen': 'citizen',
+    '/citizen/dashboard': 'citizen',
+    '/officer': 'officer',
+    '/officer/dashboard': 'officer',
+    '/supervisor/dashboard': 'supervisor',
+    '/admin/dashboard': 'admin',
+  };
+  const dashboardRole = dashboardRoles[location.pathname];
   const isAuthRoute = /^\/(login|register|verify|forgot-password|reset-password)(\/|$)/.test(
     location.pathname,
   );
@@ -383,6 +393,8 @@ export function RouteView() {
       ) : null}
       {isAuthRoute ? (
         <AuthLayout>{routeContent}</AuthLayout>
+      ) : dashboardRole ? (
+        <DashboardLayout role={dashboardRole}>{routeContent}</DashboardLayout>
       ) : firstPathSegment === 'citizen' ? (
         <CitizenLayout>{routeContent}</CitizenLayout>
       ) : isStaffRoute ? (

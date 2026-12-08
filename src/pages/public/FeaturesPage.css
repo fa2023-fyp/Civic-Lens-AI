@@ -4,8 +4,42 @@
   padding: var(--space-8) var(--space-5);
 }
 
+.features-page > .marketing-reveal .landing-card {
+  opacity: 0;
+  transform: translateY(var(--space-2));
+  transition:
+    opacity var(--dur-slow) var(--ease-out),
+    transform var(--dur-slow) var(--ease-out);
+}
+
+.features-page > .marketing-reveal.is-visible .landing-card {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.features-page > .marketing-reveal .landing-card:nth-child(2) {
+  transition-delay: 60ms;
+}
+
+.features-page > .marketing-reveal .landing-card:nth-child(3) {
+  transition-delay: 120ms;
+}
+
+.features-page > .marketing-reveal .landing-card:nth-child(4) {
+  transition-delay: 180ms;
+}
+
 @media (max-width: 40rem) {
   .features-page__cta {
     padding: var(--space-6) var(--space-4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .features-page > .marketing-reveal .landing-card {
+    opacity: 1;
+    transform: none;
+    transition-duration: 150ms;
+    transition-delay: 0ms;
   }
 }

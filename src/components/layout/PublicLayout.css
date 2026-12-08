@@ -6,4 +6,5 @@
 
 .public-layout__main {
   min-block-size: calc(100vh - var(--space-16));
+  padding-block-start: var(--space-3);
 }

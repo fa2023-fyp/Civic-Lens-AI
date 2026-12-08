@@ -47,18 +47,19 @@
   display: grid;
   gap: var(--space-4);
   border: var(--border-width) solid var(--border);
-  border-radius: var(--radius-2xl);
+  border-radius: var(--radius-2);
   padding: var(--space-5);
   background: var(--surface);
-  box-shadow: var(--shadow-sm);
   transition:
-    transform var(--dur-fast) var(--ease-out),
-    box-shadow var(--dur-fast) var(--ease-out);
+    transform var(--dur-base) var(--ease-out),
+    border-color var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out);
 }
 
 .features-workflow__row:hover {
-  transform: translateY(calc(-1 * var(--space-1)));
-  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+  border-color: var(--brand);
+  box-shadow: var(--shadow-sm);
 }
 
 .features-workflow__row--intelligence {
@@ -105,7 +106,29 @@
   font-weight: 700;
   line-height: 1.4;
   text-align: center;
+  opacity: 0;
+  transform: translateY(var(--space-2));
+  transition:
+    opacity var(--dur-base) var(--ease-out),
+    transform var(--dur-base) var(--ease-out),
+    border-color var(--dur-base) var(--ease-out),
+    background-color var(--dur-base) var(--ease-out);
 }
+
+.features-workflow__row.is-visible li {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.features-workflow__row li:nth-child(2) { transition-delay: 60ms; }
+.features-workflow__row li:nth-child(3) { transition-delay: 120ms; }
+.features-workflow__row li:nth-child(4) { transition-delay: 180ms; }
+.features-workflow__row li:nth-child(5) { transition-delay: 240ms; }
+.features-workflow__row li:nth-child(6) { transition-delay: 300ms; }
+.features-workflow__row li:nth-child(7) { transition-delay: 360ms; }
+.features-workflow__row li:nth-child(8) { transition-delay: 420ms; }
+.features-workflow__row li:nth-child(9) { transition-delay: 480ms; }
+.features-workflow__row li:nth-child(10) { transition-delay: 540ms; }
 
 .features-workflow__row li:not(:last-child)::after {
   position: absolute;
@@ -129,6 +152,11 @@
 
 .features-workflow__row ol:dir(rtl) li:not(:last-child)::after {
   transform: scaleX(-1);
+}
+
+.features-workflow__row ol:focus-visible {
+  outline: var(--focus-width) solid color-mix(in srgb, var(--brand) 30%, transparent);
+  outline-offset: var(--focus-offset);
 }
 
 .features-workflow__row li {
@@ -173,7 +201,14 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .features-workflow__row {
+  .features-workflow__row,
+  .features-workflow__row li {
     transition-duration: 150ms;
+    transition-delay: 0ms;
+  }
+
+  .features-workflow__row li {
+    opacity: 1;
+    transform: none;
   }
 }

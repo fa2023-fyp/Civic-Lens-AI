@@ -13,9 +13,11 @@
     "format": "prettier --write \"src/**/*.{js,jsx,css,json}\" index.html vite.config.js"
   },
   "dependencies": {
+    "gsap": "^3.15.1",
     "leaflet": "^1.9.4",
     "leaflet.heat": "^1.0.1",
     "leaflet.markercluster": "^2.0.0",
+    "lucide-react": "^1.88.0",
     "react": "18.3.1",
     "react-dom": "18.3.1",
     "react-router-dom": "6.30.6",
