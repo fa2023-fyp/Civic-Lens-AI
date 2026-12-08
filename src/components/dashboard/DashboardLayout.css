@@ -4,7 +4,15 @@
   --text: #ffffff;
   --text-primary: #ffffff;
   --text-muted: #94a3b8;
+  --text-secondary: var(--text-muted);
+  --text-on-dark: #ffffff;
+  --text-light: #ffffff;
+  --text-muted-light: #94a3b8;
+  --dark-text: #ffffff;
+  --dark-text-muted: #94a3b8;
+  --dark-border: rgb(255 255 255 / 10%);
   --border: rgb(255 255 255 / 10%);
+  --grey-border: rgb(255 255 255 / 10%);
   --hairline: rgb(255 255 255 / 10%);
   --brand: #10b981;
   --brand-strong: #10b981;
@@ -14,10 +22,25 @@
   --cta-text: #050505;
   --ai: #3b82f6;
   --ai-tint: rgb(59 130 246 / 12%);
+  --ai-dark: #93c5fd;
   --status-success: #10b981;
   --status-warning: #f59e0b;
   --status-danger: #f43f5e;
   --status-info: #3b82f6;
+  --status-success-light: #10b981;
+  --status-warning-light: #f59e0b;
+  --status-danger-light: #f43f5e;
+  --status-info-light: #3b82f6;
+  --success-tint: rgb(16 185 129 / 12%);
+  --success-tint-light: rgb(16 185 129 / 12%);
+  --warning-tint: rgb(245 158 11 / 12%);
+  --warning-tint-light: rgb(245 158 11 / 12%);
+  --danger-tint: rgb(244 63 94 / 12%);
+  --danger-tint-light: rgb(244 63 94 / 12%);
+  --info-tint: rgb(59 130 246 / 12%);
+  --info-tint-light: rgb(59 130 246 / 12%);
+  --brand-soft-dark: rgb(16 185 129 / 12%);
+  --ai-tint-dark: rgb(59 130 246 / 12%);
   --urgency-low: #94a3b8;
   --urgency-medium: #3b82f6;
   --urgency-high: #f59e0b;
@@ -339,7 +362,7 @@
 }
 
 .dashboard-layout__greeting p,
-.dashboard-layout__greeting h1,
+.dashboard-layout__greeting-title,
 .dashboard-layout__greeting time {
   display: block;
   margin: 0;
@@ -350,7 +373,7 @@
   font-size: 0.75rem;
 }
 
-.dashboard-layout__greeting h1 {
+.dashboard-layout__greeting-title {
   overflow: hidden;
   margin-block: 0.15rem;
   font-family: 'Outfit', var(--font-sans);
@@ -420,17 +443,6 @@
   text-decoration: none;
 }
 
-.dashboard-layout__notification-dot {
-  position: absolute;
-  inset-block-start: 0.35rem;
-  inset-inline-end: 0.35rem;
-  inline-size: 0.45rem;
-  block-size: 0.45rem;
-  border: 1px solid #050505;
-  border-radius: 50%;
-  background: var(--status-danger);
-}
-
 .dashboard-layout__primary {
   display: inline-flex;
   min-block-size: 2.6rem;
@@ -456,7 +468,7 @@
 }
 
 .dashboard-layout__primary:active {
-  transform: none scale(0.98);
+  transform: scale(0.98);
 }
 
 .dashboard-layout__primary:focus-visible,
@@ -469,7 +481,23 @@
 }
 
 .dashboard-layout__tools > .dashboard-layout__profile {
+  display: block;
+}
+
+.dashboard-layout__tools > .dashboard-layout__profile summary {
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 0.15rem;
+}
+
+.dashboard-layout__tools > .dashboard-layout__profile .dashboard-layout__profile-name {
   display: none;
+}
+
+.dashboard-layout__tools > .dashboard-layout__profile .dashboard-layout__profile-menu {
+  inset-block: calc(100% + 0.5rem) auto;
+  inset-inline: auto 0;
+  min-inline-size: 11rem;
 }
 
 .dashboard-layout__mobile-toggle,
@@ -493,12 +521,12 @@
   color: var(--text);
 }
 
-.dashboard-layout :is(h1, h2, h3, h4, strong, label, th) {
-  color: var(--text);
+.dashboard-layout :is(.citizen-home__title, .officer-dashboard__title, .supervisor-dashboard__title, .admin-dashboard__title h1, .supervisor-dashboard__section-title) {
+  color: var(--text-primary);
 }
 
-.dashboard-layout :is(p, time, small, .supervisor-dashboard__muted) {
-  color: var(--text-muted);
+.dashboard-layout :is(.citizen-home__subtitle, .officer-dashboard__subtitle, .supervisor-dashboard__subtitle, .supervisor-dashboard__muted, .officer-dashboard__kicker, .supervisor-dashboard__kicker) {
+  color: var(--text-secondary);
 }
 
 .dashboard-layout :is(.ui-card, .supervisor-dashboard__chart-panel, .supervisor-dashboard__officer-panel, .supervisor-dashboard__list-panel, .admin-dashboard__charts > *, .citizen-home__notification-item) {
@@ -511,14 +539,6 @@
 
 .dashboard-layout .ui-card {
   color: var(--text);
-}
-
-.dashboard-layout :is(.ui-card, .supervisor-dashboard__chart-panel, .supervisor-dashboard__officer-panel, .supervisor-dashboard__list-panel, .admin-dashboard__charts > *) :is(h1, h2, h3, h4, strong, p, span, label, time) {
-  color: inherit;
-}
-
-.dashboard-layout :is(.ui-card, .supervisor-dashboard__chart-panel, .supervisor-dashboard__officer-panel, .supervisor-dashboard__list-panel, .admin-dashboard__charts > *) :is(p, time, .ui-kpi-tile__label, .supervisor-dashboard__muted) {
-  color: var(--text-muted);
 }
 
 .dashboard-layout .ui-kpi-tile__value,
@@ -655,8 +675,9 @@
 }
 
 .dashboard-layout__sidebar :focus-visible,
-.dashboard-layout__content :focus-visible {
-  outline-color: var(--brand);
+.dashboard-layout :focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
 }
 
 .dashboard-layout--citizen .dashboard-layout__logo {
@@ -709,8 +730,30 @@
   .dashboard-layout__brand-name,
   .dashboard-layout__role-badge,
   .dashboard-layout__nav-link span,
-  .dashboard-layout__focus-card,
+  .dashboard-layout__focus-card {
+    display: none;
+  }
+
   .dashboard-layout__sidebar-footer {
+    display: grid;
+    justify-items: center;
+  }
+
+  .dashboard-layout__preferences {
+    flex-direction: column;
+  }
+
+  .dashboard-layout__languages {
+    flex-direction: column;
+    inline-size: 100%;
+  }
+
+  .dashboard-layout__languages button {
+    inline-size: 100%;
+    padding-inline: 0.1rem;
+  }
+
+  .dashboard-layout__sidebar-footer > .dashboard-layout__profile {
     display: none;
   }
 
@@ -772,13 +815,46 @@
   .dashboard-layout__brand-name,
   .dashboard-layout__role-badge,
   .dashboard-layout__nav-link span,
-  .dashboard-layout__focus-card,
-  .dashboard-layout__sidebar-footer {
+  .dashboard-layout__focus-card {
     display: initial;
+  }
+
+  .dashboard-layout__brand-name {
+    display: inline;
   }
 
   .dashboard-layout__role-badge {
     display: inline-block;
+  }
+
+  .dashboard-layout__nav-link span {
+    display: inline;
+  }
+
+  .dashboard-layout__focus-card {
+    display: flex;
+  }
+
+  .dashboard-layout__sidebar-footer {
+    display: grid;
+  }
+
+  .dashboard-layout__sidebar-footer > .dashboard-layout__profile {
+    display: block;
+  }
+
+  .dashboard-layout__preferences {
+    flex-direction: row;
+  }
+
+  .dashboard-layout__languages {
+    flex-direction: row;
+    inline-size: auto;
+  }
+
+  .dashboard-layout__languages button {
+    inline-size: auto;
+    padding-inline: 0.45rem;
   }
 
   .dashboard-layout__nav-link {

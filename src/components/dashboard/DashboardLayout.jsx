@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import gsap from 'gsap';
 import { useAuth } from '../../context/AuthContext.jsx';
@@ -14,7 +14,7 @@ const navigationByRole = {
   citizen: [
     { to: '/citizen/dashboard', labelKey: 'common.navigation.home', icon: 'chart-bar', end: true },
     { to: '/citizen/complaints', labelKey: 'routes.pages.citizenComplaints', icon: 'file', end: true },
-    { to: '/citizen/complaints/new', labelKey: 'layouts.citizen.submit', icon: 'plus', end: true },
+    { to: '/citizen/complaints/new', labelKey: 'routes.pages.newComplaint', icon: 'plus', end: true },
     { to: '/citizen/alerts', labelKey: 'routes.pages.alerts', icon: 'bell', end: true },
     { to: '/citizen/profile', labelKey: 'routes.pages.profile', icon: 'user', end: true },
   ],
@@ -33,9 +33,9 @@ const navigationByRole = {
   admin: [
     { to: '/admin/dashboard', labelKey: 'routes.pages.adminDashboard', icon: 'chart-bar', end: true },
     { to: '/admin/analytics', labelKey: 'routes.pages.analytics', icon: 'chart-line', end: true },
-    { to: '/admin/reports', labelKey: 'routes.pages.adminDashboard', icon: 'file', end: true },
-    { to: '/admin/map', labelKey: 'routes.pages.adminDashboard', icon: 'map', end: true },
-    { to: '/admin/ai-performance', labelKey: 'routes.pages.aiTransparency', icon: 'sparkles', end: true },
+    { to: '/admin/reports', label: { en: 'Reports', ur: 'رپورٹس' }, icon: 'file', end: true },
+    { to: '/admin/map', label: { en: 'Service map', ur: 'سروس کا نقشہ' }, icon: 'map', end: true },
+    { to: '/admin/ai-performance', label: { en: 'AI performance', ur: 'اے آئی کارکردگی' }, icon: 'sparkles', end: true },
     { to: '/admin/audit', labelKey: 'routes.pages.audit', icon: 'clipboard', end: true },
     { to: '/admin/users', labelKey: 'routes.pages.users', icon: 'users', end: true },
     { to: '/admin/settings', labelKey: 'routes.pages.settings', icon: 'settings', end: true },
@@ -76,14 +76,14 @@ const dashboardActions = {
 const searchLabelKeys = {
   citizen: 'citizenComplaints.searchLabel',
   officer: 'officerDashboard.searchLabel',
-  supervisor: 'supervisorDashboard.searchLabel',
+  supervisor: 'escalations.searchLabel',
   admin: 'layouts.staff.searchLabel',
 };
 
 const searchPlaceholderKeys = {
   citizen: 'citizenComplaints.searchPlaceholder',
   officer: 'officerDashboard.searchPlaceholder',
-  supervisor: 'supervisorDashboard.searchPlaceholder',
+  supervisor: 'escalations.searchPlaceholder',
   admin: 'layouts.staff.searchLabel',
 };
 
@@ -118,7 +118,7 @@ function LanguageOptions() {
 }
 
 function DashboardNavigation({ role, onNavigate, mobile = false, pathname }) {
-  const { t } = useI18n();
+  const { t, language } = useI18n();
   const items = navigationByRole[role];
   const visibleItems = mobile ? items.slice(0, 4) : items;
 
@@ -132,6 +132,9 @@ function DashboardNavigation({ role, onNavigate, mobile = false, pathname }) {
           pathname === item.to ||
           (!item.end && pathname.startsWith(`${item.to}/`)) ||
           (role === 'citizen' && item.to === '/citizen/dashboard' && pathname === '/citizen');
+        const label = item.label
+          ? item.label[language === 'ur' ? 'ur' : 'en']
+          : t(item.labelKey);
         return (
           <NavLink
             key={item.to}
@@ -139,11 +142,11 @@ function DashboardNavigation({ role, onNavigate, mobile = false, pathname }) {
             to={item.to}
             end={item.end}
             aria-current={active ? 'page' : undefined}
-            title={t(item.labelKey)}
+            title={label}
             onClick={onNavigate}
           >
             <Icon name={item.icon} size={18} />
-            <span>{t(item.labelKey)}</span>
+            <span>{label}</span>
           </NavLink>
         );
       })}
@@ -188,15 +191,7 @@ export function DashboardLayout({ children, role }) {
   const menuToggleId = useId();
   const action = dashboardActions[role];
   const name = user?.name ?? t(`routes.roles.${role}`);
-  const roleNavigation = navigationByRole[role];
-  const notificationTo =
-    role === 'citizen'
-      ? '/citizen/alerts'
-      : role === 'supervisor'
-        ? '/supervisor/escalations'
-        : role === 'admin'
-          ? '/admin/audit'
-          : '/officer/review-queue';
+  const notificationTo = role === 'citizen' ? '/citizen/alerts' : '/notifications';
   const greeting =
     language === 'ur'
       ? `خوش آمدید، ${name}`
@@ -230,7 +225,7 @@ export function DashboardLayout({ children, role }) {
     const context = gsap.context(() => {
       gsap.fromTo(
         rootRef.current.querySelectorAll(
-          '.dashboard-layout__sidebar-heading, .dashboard-layout__focus-card, .dashboard-layout__topbar, .dashboard-layout__content > .route-view > * > *',
+          '.dashboard-layout__brand, .dashboard-layout__focus-card, .dashboard-layout__topbar, .dashboard-layout__content > .route-view > * > *',
         ),
         { autoAlpha: 0, y: 12 },
         {
@@ -238,7 +233,7 @@ export function DashboardLayout({ children, role }) {
           y: 0,
           duration: 0.4,
           stagger: 0.05,
-          ease: 'cubic-bezier(.16,1,.3,1)',
+          ease: 'power3.out',
           clearProps: 'all',
         },
       );
@@ -246,22 +241,18 @@ export function DashboardLayout({ children, role }) {
     return () => context.revert();
   }, [pathname, reducedMotion]);
 
-  const today = useMemo(
-    () =>
-      formatDate(new Date(), {
-        weekday: 'long',
-        month: 'long',
-        day: 'numeric',
-        year: 'numeric',
-      }),
-    [formatDate, language],
-  );
+  const today = formatDate(new Date(), {
+    weekday: 'long',
+    month: 'long',
+    day: 'numeric',
+    year: 'numeric',
+  });
 
   const handleLogout = useCallback(async () => {
     try {
       await logout();
     } catch (error) {
-      toast(error instanceof Error ? error.message : t('common.errorMessage'), 'error');
+      toast(error instanceof Error ? error.message : t('common.errors.server'), 'error');
     }
   }, [logout, t, toast]);
 
@@ -277,6 +268,7 @@ export function DashboardLayout({ children, role }) {
         <button
           className="dashboard-layout__backdrop"
           type="button"
+          tabIndex={-1}
           aria-label={t('layouts.staff.closeSidebar')}
           onClick={closeSidebar}
         />
@@ -321,7 +313,7 @@ export function DashboardLayout({ children, role }) {
         <header className="dashboard-layout__topbar">
           <div className="dashboard-layout__greeting">
             <p>{t(`routes.roles.${role}`)}</p>
-            <h1>{greeting}</h1>
+            <p className="dashboard-layout__greeting-title">{greeting}</p>
             <time dateTime={new Date().toISOString()}>{today}</time>
           </div>
 
@@ -350,7 +342,6 @@ export function DashboardLayout({ children, role }) {
               aria-label={t('layouts.staff.notifications')}
             >
               <Icon name="bell" size={19} />
-              <span className="dashboard-layout__notification-dot" aria-hidden="true" />
             </Link>
             <Link className="dashboard-layout__primary" to={action.to}>
               {action.label[language === 'ur' ? 'ur' : 'en']}

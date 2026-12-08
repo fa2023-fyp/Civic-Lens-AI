@@ -6,6 +6,7 @@ import { StatusBadge } from '../../components/complaint/StatusBadge.jsx';
 import { UrgencyBadge } from '../../components/complaint/UrgencyBadge.jsx';
 import { Badge } from '../../components/ui/Badge/Badge.jsx';
 import { Button } from '../../components/ui/Button/Button.jsx';
+import { Card } from '../../components/ui/Card/Card.jsx';
 import { Checkbox } from '../../components/ui/Checkbox/Checkbox.jsx';
 import { DataTable } from '../../components/ui/DataTable/DataTable.jsx';
 import { EmptyState } from '../../components/ui/EmptyState/EmptyState.jsx';
@@ -104,7 +105,7 @@ function deriveRowMeta(complaint, nowMs) {
 export default function OfficerDashboardPage() {
   const { state: authState } = useAuth();
   const { t, formatNumber, formatRelativeTime } = useI18n();
-  const searchInputRef = useRef(null);
+  const searchContainerRef = useRef(null);
 
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('');
@@ -121,7 +122,7 @@ export default function OfficerDashboardPage() {
       return;
     }
     event.preventDefault();
-    searchInputRef.current?.focus();
+    searchContainerRef.current?.querySelector('#officer-search')?.focus();
   });
 
   const fetchAssignments = useCallback(async () => {
@@ -307,6 +308,7 @@ export default function OfficerDashboardPage() {
         <p className="officer-dashboard__kicker">{t('officerDashboard.kicker')}</p>
         <h1 className="officer-dashboard__title">{t('officerDashboard.title')}</h1>
         <p className="officer-dashboard__subtitle">{t('officerDashboard.subtitle')}</p>
+        {demoLabel ? <DemoDataBadge>{demoLabel}</DemoDataBadge> : null}
       </header>
 
       <div className="officer-dashboard__kpi-strip" aria-label={t('officerDashboard.kpiStripLabel')}>
@@ -331,9 +333,8 @@ export default function OfficerDashboardPage() {
         </div>
       </div>
 
-<div className="officer-dashboard__filters">
+      <div className="officer-dashboard__filters" ref={searchContainerRef}>
           <SearchInput
-            ref={searchInputRef}
             id="officer-search"
             label={t('officerDashboard.searchLabel')}
             placeholder={t('officerDashboard.searchPlaceholder')}
