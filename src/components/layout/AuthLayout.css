@@ -125,3 +125,209 @@
     gap: var(--space-1);
   }
 }
+
+.auth-layout--credentials {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: var(--cl-teal-950);
+  color: var(--cl-cream);
+  --text: var(--cl-cream);
+  --text-primary: var(--cl-cream);
+  --text-muted: var(--cl-body);
+  --text-secondary: var(--cl-body);
+  --surface: color-mix(in srgb, var(--cl-teal-950) 85%, transparent);
+  --border: color-mix(in srgb, var(--cl-cream) 14%, transparent);
+  --hairline: color-mix(in srgb, var(--cl-cream) 12%, transparent);
+  --brand: var(--cl-mint);
+  --brand-strong: var(--cl-mint);
+  --brand-soft: color-mix(in srgb, var(--cl-mint) 15%, transparent);
+  --brand-contrast: var(--cl-teal-950);
+  --cta: var(--cl-mint);
+  --cta-text: var(--cl-teal-950);
+  --focus-ring: var(--cl-mint);
+}
+
+.auth-layout--credentials::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--cl-mint) 5%, transparent) 0 1px,
+      transparent 1px 3.25rem
+    ),
+    repeating-linear-gradient(
+      0deg,
+      color-mix(in srgb, var(--cl-mint) 5%, transparent) 0 1px,
+      transparent 1px 3.25rem
+    ),
+    repeating-radial-gradient(
+      circle at 27% 31%,
+      color-mix(in srgb, var(--cl-cream) 2%, transparent) 0 1px,
+      transparent 1px 5px
+    ),
+    radial-gradient(
+      ellipse at center,
+      color-mix(in srgb, var(--cl-teal-950) 45%, transparent) 0%,
+      color-mix(in srgb, var(--cl-teal-950) 62%, transparent) 100%
+    ),
+    radial-gradient(
+      54rem 42rem at 52% 46%,
+      var(--cl-teal-700) 0%,
+      var(--cl-teal-800) 32%,
+      var(--cl-teal-900) 72%,
+      transparent 100%
+    ),
+    radial-gradient(
+      38rem 38rem at 84% 22%,
+      color-mix(in srgb, var(--cl-emerald-dark) 45%, transparent),
+      transparent 72%
+    ),
+    radial-gradient(
+      42rem 42rem at 14% 82%,
+      color-mix(in srgb, var(--cl-mint) 48%, transparent),
+      transparent 72%
+    );
+  content: '';
+  filter: blur(1px);
+  pointer-events: none;
+}
+
+.auth-layout--credentials .auth-layout__topbar {
+  position: relative;
+  z-index: 1;
+  color: var(--cl-cream);
+  background: color-mix(in srgb, var(--cl-teal-950) 68%, transparent);
+  border-block-end-color: color-mix(in srgb, var(--cl-cream) 12%, transparent);
+}
+
+.auth-layout--credentials .auth-layout__brand,
+.auth-layout--credentials .auth-layout__brand:hover {
+  color: var(--cl-cream);
+}
+
+.auth-layout--credentials .auth-layout__mark {
+  color: var(--cl-mint);
+}
+
+.auth-layout--credentials .auth-layout__brand-panel,
+.auth-layout--credentials .auth-layout__form-panel {
+  position: relative;
+  z-index: 0;
+  color: var(--cl-cream);
+  background: transparent;
+}
+
+.auth-layout--credentials .auth-layout__brand-copy > p:first-child {
+  color: var(--cl-mint);
+}
+
+.auth-layout--credentials .auth-layout__brand-copy h1 {
+  color: var(--cl-cream);
+}
+
+.auth-layout--credentials .auth-layout__brand-copy > p:last-child {
+  color: var(--cl-body);
+}
+
+.auth-layout--credentials .auth-layout__form-card.ui-card {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid color-mix(in srgb, var(--cl-cream) 12%, transparent);
+  border-radius: 1.5rem;
+  padding: clamp(1.5rem, 3vw, 2rem);
+  background-color: transparent;
+  background-image: linear-gradient(
+    155deg,
+    color-mix(in srgb, var(--cl-cream) 8.5%, transparent),
+    color-mix(in srgb, var(--cl-cream) 2.5%, transparent)
+  );
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--cl-cream) 18%, transparent),
+    var(--cl-softcard);
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+}
+
+.auth-layout--credentials .auth-layout__form-card.ui-card::before,
+.auth-layout--credentials .auth-layout__form-card.ui-card::after {
+  position: absolute;
+  z-index: -1;
+  width: 10rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  content: '';
+  filter: blur(34px);
+  pointer-events: none;
+}
+
+.auth-layout--credentials .auth-layout__form-card.ui-card::before {
+  inset-block-start: -4rem;
+  inset-inline-end: -4rem;
+  background: color-mix(in srgb, var(--cl-emerald-dark) 18%, transparent);
+}
+
+.auth-layout--credentials .auth-layout__form-card.ui-card::after {
+  inset-block-end: -5rem;
+  inset-inline-start: -4rem;
+  background: color-mix(in srgb, var(--cl-mint) 16%, transparent);
+}
+
+.auth-layout--credentials .auth-layout__form-card.ui-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .auth-layout--credentials .auth-layout__form-card.ui-card {
+    background-color: color-mix(in srgb, var(--cl-teal-950) 85%, transparent);
+  }
+}
+
+@media (max-width: 48rem) {
+  .auth-layout--credentials::before {
+    background-image:
+      repeating-linear-gradient(
+        90deg,
+        color-mix(in srgb, var(--cl-mint) 5%, transparent) 0 1px,
+        transparent 1px 3.25rem
+      ),
+      repeating-linear-gradient(
+        0deg,
+        color-mix(in srgb, var(--cl-mint) 5%, transparent) 0 1px,
+        transparent 1px 3.25rem
+      ),
+      repeating-radial-gradient(
+        circle at 27% 31%,
+        color-mix(in srgb, var(--cl-cream) 2%, transparent) 0 1px,
+        transparent 1px 5px
+      ),
+      radial-gradient(
+        ellipse at center,
+        color-mix(in srgb, var(--cl-teal-950) 45%, transparent) 0%,
+        color-mix(in srgb, var(--cl-teal-950) 62%, transparent) 100%
+      ),
+      radial-gradient(
+        38rem 38rem at 84% 22%,
+        color-mix(in srgb, var(--cl-emerald-dark) 45%, transparent),
+        transparent 72%
+      ),
+      radial-gradient(
+        42rem 42rem at 14% 82%,
+        color-mix(in srgb, var(--cl-mint) 48%, transparent),
+        transparent 72%
+      );
+  }
+}
+
+@media (max-width: 30rem) {
+  .auth-layout--credentials .auth-layout__form-panel {
+    padding: var(--space-4);
+  }
+
+  .auth-layout--credentials .auth-layout__form-card.ui-card {
+    padding: var(--space-5);
+  }
+}

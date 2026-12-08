@@ -81,7 +81,7 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className={`auth-page${shake ? ' anim-shake' : ''}`}>
+    <div className={`auth-page auth-page--register${shake ? ' anim-shake' : ''}`}>
       <header className="auth-page__header">
         <p>{t('authPages.register.kicker')}</p>
         <h1>{t('authPages.register.title')}</h1>

@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { Card } from '../ui/Card/Card.jsx';
 import { pageScope } from '../glass/GlassComponents.jsx';
 import { PreferencesMenu } from './PreferencesMenu.jsx';
@@ -7,9 +7,18 @@ import './AuthLayout.css';
 
 export function AuthLayout({ children }) {
   const { t } = useI18n();
+  const { pathname } = useLocation();
+  const isCredentialPage = pathname === '/login' || pathname === '/register';
+  const layoutClassName = [
+    'auth-layout',
+    'cl-page--auth',
+    isCredentialPage ? 'auth-layout--credentials' : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
 
   return (
-    <div className={pageScope('auth-layout cl-page--auth')}>
+    <div className={pageScope(layoutClassName)}>
       <a className="skip-link" href="#main-content">
         {t('app.skip')}
       </a>

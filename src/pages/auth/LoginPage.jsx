@@ -30,7 +30,7 @@ export default function LoginPage() {
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [shake, setShake] = useState(false);
-  const countdown = useCountdown(lockUntil ?? new Date(Date.now() + 24 * 60 * 60 * 1000));
+  const countdown = useCountdown(lockUntil ?? 0);
 
   useEffect(() => {
     if (lockUntil && countdown.isComplete) {
@@ -94,7 +94,7 @@ export default function LoginPage() {
   })).filter(({ account }) => Boolean(account));
 
   return (
-    <div className={`auth-page${shake ? ' anim-shake' : ''}`}>
+    <div className={`auth-page auth-page--login${shake ? ' anim-shake' : ''}`}>
       <header className="auth-page__header">
         <p>{t('authPages.login.kicker')}</p>
         <h1>{t('authPages.login.title')}</h1>

@@ -191,7 +191,7 @@
   align-items: center;
   gap: var(--space-2);
   padding: var(--space-2) var(--space-3);
-  background: var(--surface-raised, #f1f5f3);
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-2);
   font-size: var(--text-xs);
@@ -211,5 +211,303 @@
   .auth-checkmark__check {
     stroke-dashoffset: 0 !important;
     animation: none !important;
+  }
+}
+
+.auth-layout--credentials .auth-page {
+  color: var(--cl-cream);
+}
+
+.auth-layout--credentials .auth-page__header > p:first-child,
+.auth-layout--credentials .auth-demo > div:first-child > p {
+  color: var(--cl-mint);
+}
+
+.auth-layout--credentials .auth-page__header h1,
+.auth-layout--credentials .auth-demo h2 {
+  color: var(--cl-cream);
+}
+
+.auth-layout--credentials .auth-page__header > p:last-child,
+.auth-layout--credentials .auth-page__switch,
+.auth-layout--credentials .auth-password-rules,
+.auth-layout--credentials .auth-resend-row,
+.auth-layout--credentials .auth-success__body {
+  color: var(--cl-body);
+}
+
+.auth-layout--credentials .auth-page__forgot a,
+.auth-layout--credentials .auth-page__switch a,
+.auth-layout--credentials .auth-demo-links a {
+  color: var(--cl-mint);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.auth-layout--credentials .auth-page :is(a, button, input, select):focus-visible,
+.auth-layout--credentials .auth-page .ui-input-wrap:focus-within,
+.auth-layout--credentials .auth-page .ui-password__input-wrap:focus-within,
+.auth-layout--credentials .auth-page .ui-select:focus {
+  outline-color: var(--cl-mint);
+}
+
+.auth-layout--credentials .auth-demo {
+  border-block-start-color: color-mix(in srgb, var(--cl-cream) 15%, transparent);
+}
+
+.auth-layout--credentials .auth-demo__accounts .ui-button--secondary {
+  min-height: 2.5rem;
+  color: var(--cl-cream);
+  background: color-mix(in srgb, var(--cl-mint) 15%, transparent);
+  border: 1px solid color-mix(in srgb, var(--cl-cream) 16%, transparent);
+  border-radius: var(--cl-radius-pill);
+}
+
+.auth-layout--credentials .auth-demo__accounts .ui-button--secondary:nth-child(even) {
+  background: color-mix(in srgb, var(--cl-emerald-dark) 15%, transparent);
+}
+
+.auth-layout--credentials .auth-demo__accounts .ui-button--secondary:hover:not(:disabled) {
+  border-color: var(--cl-mint);
+  background: color-mix(in srgb, var(--cl-mint) 24%, transparent);
+}
+
+.auth-layout--credentials .auth-demo > div:last-child .ui-button--ghost {
+  color: var(--cl-mint);
+}
+
+.auth-layout--credentials .auth-page .ui-field__label,
+.auth-layout--credentials .auth-page .ui-checkbox,
+.auth-layout--credentials .auth-page .ui-checkbox__label {
+  color: var(--cl-cream);
+}
+
+.auth-layout--credentials .auth-page .ui-field__required {
+  color: var(--cl-mint);
+}
+
+.auth-layout--credentials .auth-page .ui-field__description {
+  color: var(--cl-body);
+}
+
+.auth-layout--credentials .auth-page .ui-field__error {
+  color: var(--cl-cream);
+}
+
+.auth-layout--credentials .auth-page .ui-field__error::before {
+  color: color-mix(in srgb, var(--status-danger) 30%, var(--cl-cream));
+}
+
+.auth-layout--credentials .auth-page .ui-field.has-error .ui-input,
+.auth-layout--credentials .auth-page .ui-field.has-error .ui-password__input,
+.auth-layout--credentials .auth-page .ui-field.has-error .ui-select {
+  border-color: color-mix(in srgb, var(--status-danger) 30%, var(--cl-cream));
+}
+
+.auth-layout--credentials .auth-page .ui-input-wrap,
+.auth-layout--credentials .auth-page .ui-password__input-wrap,
+.auth-layout--credentials .auth-page .ui-select {
+  color: var(--cl-cream);
+  background: color-mix(in srgb, var(--cl-cream) 5%, transparent);
+  border: 1px solid color-mix(in srgb, var(--cl-cream) 55%, transparent);
+  border-radius: 0.75rem;
+}
+
+.auth-layout--credentials .auth-page .ui-input,
+.auth-layout--credentials .auth-page .ui-password__input {
+  color: var(--cl-cream);
+}
+
+.auth-layout--credentials .auth-page .ui-input::placeholder,
+.auth-layout--credentials .auth-page .ui-password__input::placeholder {
+  color: color-mix(in srgb, var(--cl-cream) 75%, transparent);
+  opacity: 1;
+}
+
+.auth-layout--credentials .auth-page .ui-input__slot {
+  color: var(--cl-body);
+}
+
+.auth-layout--credentials .auth-page .ui-select option {
+  color: var(--cl-cream);
+  background: var(--cl-teal-950);
+}
+
+.auth-layout--credentials .auth-page .ui-input-wrap:focus-within,
+.auth-layout--credentials .auth-page .ui-password__input-wrap:focus-within,
+.auth-layout--credentials .auth-page .ui-select:focus {
+  border-color: color-mix(in srgb, var(--cl-mint) 80%, transparent);
+  background: color-mix(in srgb, var(--cl-mint) 6%, transparent);
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, var(--cl-mint) 80%, transparent),
+    0 0 1.25rem color-mix(in srgb, var(--cl-mint) 18%, transparent);
+}
+
+.auth-layout--credentials .auth-page .ui-checkbox__mark {
+  color: var(--cl-mint);
+  background: color-mix(in srgb, var(--cl-mint) 15%, transparent);
+  border-color: color-mix(in srgb, var(--cl-cream) 25%, transparent);
+}
+
+.auth-layout--credentials .auth-page .ui-checkbox__control:checked + .ui-checkbox__mark {
+  color: var(--cl-mint);
+  background: color-mix(in srgb, var(--cl-mint) 20%, transparent);
+  border-color: color-mix(in srgb, var(--cl-cream) 35%, transparent);
+}
+
+.auth-layout--credentials .auth-page .ui-checkbox__control:focus-visible + .ui-checkbox__mark {
+  outline-color: var(--cl-mint);
+}
+
+.auth-layout--credentials .auth-page .ui-checkbox__required {
+  color: color-mix(in srgb, var(--status-danger) 30%, var(--cl-cream));
+}
+
+.auth-layout--credentials .auth-page .ui-button--cta {
+  color: var(--cl-teal-950);
+  background: linear-gradient(
+    100deg,
+    var(--cl-mint) 0%,
+    var(--cl-mint) 38%,
+    var(--cl-emerald-dark) 100%
+  );
+  border: 0;
+  border-radius: var(--cl-radius-pill);
+  box-shadow: var(--cl-mint-glow);
+  font-weight: 700;
+}
+
+.auth-layout--credentials .auth-page .ui-button--cta:hover:not(:disabled, [aria-disabled='true']) {
+  box-shadow: var(--cl-mint-glow);
+}
+
+.auth-layout--credentials .auth-page .ui-button--secondary,
+.auth-layout--credentials .auth-page .ui-button--ghost {
+  color: var(--cl-cream);
+  background: color-mix(in srgb, var(--cl-cream) 4%, transparent);
+  border: 1px solid color-mix(in srgb, var(--cl-cream) 16%, transparent);
+  border-radius: var(--cl-radius-pill);
+}
+
+.auth-layout--credentials .auth-page .ui-button--secondary:hover:not(:disabled, [aria-disabled='true']),
+.auth-layout--credentials .auth-page .ui-button--ghost:hover:not(:disabled, [aria-disabled='true']) {
+  color: var(--cl-mint);
+  background: color-mix(in srgb, var(--cl-mint) 4%, transparent);
+  border-color: var(--cl-mint);
+}
+
+.auth-layout--credentials .auth-page .ui-button:focus-visible {
+  outline: 3px solid var(--cl-mint);
+  outline-offset: 3px;
+}
+
+.auth-layout--credentials .auth-password-rules li::before {
+  color: var(--cl-body);
+}
+
+.auth-layout--credentials .auth-password-rules li.is-met {
+  color: var(--cl-body);
+}
+
+.auth-layout--credentials .auth-password-rules li.is-met::before {
+  color: var(--cl-mint);
+}
+
+.auth-layout--credentials .ui-password__strength {
+  color: var(--cl-body);
+}
+
+.auth-layout--credentials .ui-password__meter span {
+  border: 1px solid color-mix(in srgb, var(--cl-cream) 55%, transparent);
+  background: color-mix(in srgb, var(--cl-teal-950) 55%, transparent);
+}
+
+.auth-layout--credentials .ui-password__meter .is-filled {
+  background: var(--cl-mint);
+  border-color: var(--cl-mint);
+}
+
+.auth-layout--credentials .ui-password__toggle {
+  color: var(--cl-body);
+}
+
+.auth-layout--credentials .ui-inline-alert {
+  color: var(--cl-cream);
+  background: color-mix(in srgb, var(--cl-cream) 5%, transparent);
+  border-color: color-mix(in srgb, var(--cl-cream) 14%, transparent);
+}
+
+.auth-layout--credentials .ui-inline-alert--danger {
+  border-inline-start-color: color-mix(in srgb, var(--status-danger) 30%, var(--cl-cream));
+}
+
+.auth-layout--credentials .ui-inline-alert--warning {
+  border-inline-start-color: color-mix(in srgb, var(--status-warning) 30%, var(--cl-cream));
+}
+
+.auth-layout--credentials .ui-inline-alert--success {
+  border-inline-start-color: var(--cl-mint);
+}
+
+.auth-layout--credentials .ui-inline-alert .icon {
+  color: var(--cl-cream);
+}
+
+.auth-layout--credentials .ui-inline-alert--danger .icon {
+  color: color-mix(in srgb, var(--status-danger) 30%, var(--cl-cream));
+}
+
+.auth-layout--credentials .ui-inline-alert--warning .icon {
+  color: color-mix(in srgb, var(--status-warning) 30%, var(--cl-cream));
+}
+
+.auth-layout--credentials .ui-inline-alert--success .icon {
+  color: var(--cl-mint);
+}
+
+.auth-layout--credentials .auth-success__title,
+.auth-layout--credentials .auth-checkmark,
+.auth-layout--credentials .auth-checkmark__circle,
+.auth-layout--credentials .auth-checkmark__check {
+  color: var(--cl-mint);
+  stroke: var(--cl-mint);
+}
+
+.auth-layout--credentials .auth-token-notice {
+  color: var(--cl-body);
+  background: color-mix(in srgb, var(--cl-cream) 5%, transparent);
+  border-color: color-mix(in srgb, var(--cl-cream) 14%, transparent);
+}
+
+.auth-layout--credentials .preferences-menu__trigger {
+  color: var(--cl-body);
+}
+
+.auth-layout--credentials .preferences-menu__trigger:hover {
+  color: var(--cl-mint);
+  background: color-mix(in srgb, var(--cl-mint) 15%, transparent);
+}
+
+.auth-layout--credentials .preferences-menu__trigger:focus-visible {
+  outline-color: var(--cl-mint);
+}
+
+.auth-layout--credentials .preferences-menu__panel {
+  color: var(--cl-cream);
+  background: var(--cl-teal-950);
+  border-color: color-mix(in srgb, var(--cl-cream) 14%, transparent);
+}
+
+.auth-layout--credentials .preferences-menu__panel :is(button, a, select):focus-visible {
+  outline-color: var(--cl-mint);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-layout--credentials .auth-page,
+  .auth-layout--credentials .auth-page .ui-button,
+  .auth-layout--credentials .auth-page .ui-checkbox__mark,
+  .auth-layout--credentials .auth-page .ui-checkbox__mark .icon {
+    animation: none;
+    transition-duration: 150ms;
   }
 }
