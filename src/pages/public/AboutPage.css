@@ -150,7 +150,7 @@
   text-align: start;
 }
 
-.cl-page--about .landing-section__heading .landing-section__eyebrow {
+.cl-page--about .landing-section__heading .landing-section__kicker {
   margin: 0 0 0.75rem;
   color: var(--cl-mint);
   font-size: 0.78rem;
@@ -224,18 +224,18 @@
   box-shadow: inset 0 1px 0 color-mix(in srgb, var(--cl-cream) 10%, transparent);
 }
 
-.cl-page--about .marketing-image-band__eyebrow {
+.cl-page--about .marketing-image-band__kicker {
   color: var(--cl-mint);
 }
 
 .cl-page--about .marketing-image-band h2,
-.cl-page--about .marketing-image-band__title {
+.cl-page--about .marketing-image-band__headline {
   color: var(--cl-cream);
 }
 
 .cl-page--about .marketing-image-band p,
-.cl-page--about .marketing-image-band__description {
-  color: var(--cl-text-body);
+.cl-page--about .marketing-image-band__body {
+  color: var(--cl-body);
 }
 
 .cl-page--about .about-project {
@@ -302,7 +302,7 @@
   width: 3rem;
   height: 3rem;
   place-items: center;
-  color: #fff;
+  color: var(--cl-ai-on);
   background: var(--cl-ai);
   border-radius: 1rem;
 }
@@ -319,7 +319,8 @@
   color: var(--cl-mint);
   font-weight: 650;
   text-decoration: none;
-  white-space: nowrap;
+  min-width: 0;
+  line-height: 1.5;
 }
 
 .cl-page--about .about-limits__card a:hover {
