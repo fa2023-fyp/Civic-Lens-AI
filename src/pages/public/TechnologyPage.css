@@ -1,197 +1,404 @@
-.technology-pipeline {
-  background: var(--surface);
+.cl-page--technology {
+  min-height: 100%;
+  padding-block-end: clamp(3rem, 7vw, 6rem);
+  color: var(--cl-cream);
+  background: var(--cl-teal-950);
 }
 
-.technology-pipeline__inner,
-.technology-transparency__inner {
-  max-inline-size: 1200px;
+.cl-page--technology .marketing-page-hero {
+  padding: clamp(3.5rem, 8vw, 6.5rem) max(1.25rem, calc((100% - 75rem) / 2));
+  color: var(--cl-cream);
+  background:
+    radial-gradient(ellipse at 82% 18%, color-mix(in srgb, var(--cl-mint) 11%, transparent), transparent 44%),
+    var(--cl-teal-900);
+  border-block-end: 1px solid color-mix(in srgb, var(--cl-cream) 14%, transparent);
+}
+
+.cl-page--technology .marketing-page-hero__breadcrumbs {
+  color: var(--cl-meta);
+}
+
+.cl-page--technology .marketing-page-hero__breadcrumbs a,
+.cl-page--technology .marketing-page-hero__separator,
+.cl-page--technology .marketing-page-hero__kicker {
+  color: var(--cl-mint);
+}
+
+.cl-page--technology .marketing-page-hero__title {
+  color: var(--cl-cream);
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 750;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.cl-page--technology .marketing-page-hero__lead {
+  color: var(--cl-body);
+}
+
+.cl-page--technology .technology-pipeline {
+  padding-block: clamp(3.5rem, 7vw, 6rem);
+  color: var(--cl-cream);
+  background: var(--cl-teal-950);
+}
+
+.cl-page--technology .technology-pipeline__inner,
+.cl-page--technology .technology-transparency__inner {
+  width: min(100% - 2.5rem, 75rem);
+  max-width: 75rem;
   margin-inline: auto;
-  padding: var(--space-10) var(--space-5);
+  padding: 0;
 }
 
-.technology-pipeline__heading {
+.cl-page--technology .technology-pipeline__heading {
   display: grid;
-  gap: var(--space-3);
-  margin-block-end: var(--space-6);
+  gap: 0.75rem;
+  margin-block-end: 2rem;
 }
 
-.technology-pipeline__heading p {
+.cl-page--technology .technology-pipeline__heading p {
   margin: 0;
-  color: var(--brand-strong);
-  font-size: var(--text-xs);
-  font-weight: 800;
-  letter-spacing: 0.1em;
+  color: var(--cl-mint);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
-.technology-pipeline__heading h2 {
+.cl-page--technology .technology-pipeline__heading h2 {
+  max-width: 48rem;
   margin: 0;
-  font-size: clamp(var(--text-2xl), 4vw, var(--text-4xl));
+  color: var(--cl-cream);
+  font-size: clamp(1.9rem, 3.4vw, 2.8rem);
+  letter-spacing: -0.035em;
   line-height: 1.15;
+  text-wrap: balance;
 }
 
-.technology-pipeline__chips {
+.cl-page--technology .technology-pipeline__chips {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: var(--space-3);
+  gap: 0.75rem;
 }
 
-.technology-pipeline__link {
+.cl-page--technology .technology-pipeline__link {
   display: flex;
-  min-inline-size: 0;
+  min-width: 0;
   justify-content: center;
   text-decoration: none;
 }
 
-.technology-pipeline__chip {
-  inline-size: 100%;
-  min-block-size: 3.5rem;
+.cl-page--technology .technology-pipeline__link:focus-visible {
+  outline: 3px solid var(--cl-mint);
+  outline-offset: 3px;
+  border-radius: var(--cl-radius-pill);
+}
+
+.cl-page--technology .technology-pipeline__chip {
+  width: 100%;
+  min-height: 3.5rem;
   justify-content: center;
+  color: var(--cl-ai-tint);
+  background: color-mix(in srgb, var(--cl-ai) 18%, var(--cl-teal-800));
+  border: 1px solid color-mix(in srgb, var(--cl-ai-tint) 35%, transparent);
   text-align: center;
   white-space: normal;
   transition:
-    transform var(--dur-fast) var(--ease-out),
-    box-shadow var(--dur-fast) var(--ease-out);
+    transform 0.35s var(--cl-ease),
+    background-color 0.35s var(--cl-ease);
 }
 
-.technology-pipeline__chip > span {
+.cl-page--technology .technology-pipeline__chip > span {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--space-2);
+  gap: 0.5rem;
 }
 
-.technology-pipeline__link:hover .technology-pipeline__chip {
-  transform: translateY(calc(-1 * var(--space-1)));
-  box-shadow: var(--shadow-md);
+.cl-page--technology .technology-pipeline__link:hover .technology-pipeline__chip {
+  transform: translateY(-2px);
+  background: color-mix(in srgb, var(--cl-ai) 28%, var(--cl-teal-800));
 }
 
-.technology-transparency {
-  background: var(--brand-soft);
+.cl-page--technology .technology-page__analyzer {
+  min-height: 0;
 }
 
-.technology-transparency__inner {
-  padding-block: var(--space-8);
+.cl-page--technology .landing-section--dark {
+  padding-block: clamp(3.5rem, 7vw, 6rem);
+  color: var(--cl-cream);
+  background:
+    radial-gradient(ellipse at 84% 10%, color-mix(in srgb, var(--cl-ai) 12%, transparent), transparent 46%),
+    var(--cl-teal-900);
 }
 
-.technology-transparency__card {
+.cl-page--technology .landing-section--dark .landing-section__inner {
+  width: min(100% - 2.5rem, 75rem);
+  max-width: 75rem;
+  margin-inline: auto;
+  padding: 0;
+}
+
+.cl-page--technology .landing-section--dark .landing-analyzer {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4rem);
+}
+
+.cl-page--technology .landing-section--dark .landing-section__kicker {
+  color: var(--cl-mint);
+}
+
+.cl-page--technology .landing-section--dark .landing-analyzer__copy h2 {
+  margin: 0;
+  color: var(--cl-cream);
+  font-size: clamp(1.9rem, 3.4vw, 2.8rem);
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.cl-page--technology .landing-section--dark .landing-analyzer__list,
+.cl-page--technology .landing-section--dark .landing-analyzer__caption,
+.cl-page--technology .landing-section--dark .landing-analyzer__detail-grid span,
+.cl-page--technology .landing-section--dark .landing-analyzer__metric-head,
+.cl-page--technology .landing-section--dark .landing-analyzer__label,
+.cl-page--technology .landing-section--dark .landing-analyzer__rich-text,
+.cl-page--technology .landing-section--dark .landing-analyzer__explanation {
+  color: var(--cl-body);
+}
+
+.cl-page--technology .landing-section--dark .landing-analyzer__panel,
+.cl-page--technology .landing-section--dark .landing-analyzer__result {
+  padding: clamp(1.25rem, 2.5vw, 1.75rem);
+  color: var(--cl-cream);
+  background: color-mix(in srgb, var(--cl-teal-800) 74%, transparent);
+  border: 1px solid color-mix(in srgb, var(--cl-cream) 14%, transparent);
+  border-radius: 1.25rem;
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--cl-cream) 9%, transparent);
+}
+
+.cl-page--technology .landing-section--dark .landing-analyzer__label {
+  color: var(--cl-cream);
+  font-weight: 650;
+}
+
+.cl-page--technology .landing-section--dark .landing-analyzer__panel textarea {
+  min-height: 7rem;
+  padding: 0.85rem 1rem;
+  color: var(--cl-cream);
+  background: var(--cl-teal-950);
+  border: 1px solid color-mix(in srgb, var(--cl-cream) 22%, transparent);
+  border-radius: 0.75rem;
+  font: inherit;
+}
+
+.cl-page--technology .landing-section--dark .landing-analyzer__panel textarea:focus-visible {
+  outline: 3px solid var(--cl-mint);
+  outline-offset: 2px;
+}
+
+.cl-page--technology .landing-section--dark .landing-analyzer__chip {
+  border: 1px solid color-mix(in srgb, var(--cl-cream) 22%, transparent);
+  border-radius: var(--cl-radius-pill);
+  padding: 0.45rem 0.75rem;
+  color: var(--cl-cream);
+  background: transparent;
+  cursor: pointer;
+  transition:
+    color 0.25s var(--cl-ease),
+    background-color 0.25s var(--cl-ease),
+    border-color 0.25s var(--cl-ease);
+}
+
+.cl-page--technology .landing-section--dark .landing-analyzer__chip.is-active {
+  color: var(--cl-teal-950);
+  background: var(--cl-mint);
+  border-color: var(--cl-mint);
+}
+
+.cl-page--technology .landing-section--dark .landing-analyzer__chip:focus-visible {
+  outline: 3px solid var(--cl-mint);
+  outline-offset: 2px;
+}
+
+.cl-page--technology .landing-section--dark .landing-analyzer__actions .ui-button {
+  color: var(--cl-teal-950);
+  background: var(--cl-mint);
+  border-color: var(--cl-mint);
+  border-radius: var(--cl-radius-pill);
+}
+
+.cl-page--technology .landing-section--dark .landing-analyzer__pipeline-step {
+  padding: 0.3rem 0.6rem;
+  color: var(--cl-meta);
+  background: var(--cl-teal-950);
+  border: 1px solid color-mix(in srgb, var(--cl-cream) 16%, transparent);
+  border-radius: var(--cl-radius-pill);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+}
+
+.cl-page--technology .landing-section--dark .landing-analyzer__pipeline-step.is-active,
+.cl-page--technology .landing-section--dark .landing-analyzer__result-meta span {
+  color: var(--cl-ai-on);
+  background: var(--cl-ai);
+  border-color: var(--cl-ai);
+}
+
+.cl-page--technology .landing-section--dark .landing-analyzer__metric-head strong {
+  color: var(--cl-ai-tint);
+}
+
+.cl-page--technology .landing-section--dark .landing-analyzer__metric-bar {
+  height: 0.5rem;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--cl-cream) 12%, transparent);
+  border-radius: var(--cl-radius-pill);
+}
+
+.cl-page--technology .landing-section--dark .landing-analyzer__metric-bar span {
+  height: 100%;
+  background: var(--cl-ai);
+  border-radius: inherit;
+}
+
+.cl-page--technology .landing-section--dark .landing-analyzer__detail-grid strong {
+  color: var(--cl-cream);
+}
+
+.cl-page--technology .landing-section--dark .landing-analyzer__rich-text mark {
+  padding-inline: 0.2rem;
+  color: var(--cl-teal-950);
+  background: var(--cl-mint);
+  border-radius: 0.25rem;
+}
+
+.cl-page--technology .technology-transparency {
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+  background: var(--cl-teal-950);
+}
+
+.cl-page--technology .technology-transparency__card {
   display: flex;
   align-items: center;
-  gap: var(--space-4);
-  border: var(--border-width) solid var(--border);
-  border-radius: var(--radius-2xl);
-  padding: var(--space-5);
-  background: var(--surface);
-  color: var(--text);
+  gap: 1rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  color: var(--cl-cream);
+  background: color-mix(in srgb, var(--cl-teal-800) 74%, transparent);
+  border: 1px solid color-mix(in srgb, var(--cl-cream) 14%, transparent);
+  border-radius: 1.25rem;
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--cl-cream) 9%, transparent);
   text-decoration: none;
-  box-shadow: var(--shadow-sm);
   transition:
-    transform var(--dur-fast) var(--ease-out),
-    box-shadow var(--dur-fast) var(--ease-out);
+    transform 0.35s var(--cl-ease),
+    border-color 0.35s var(--cl-ease);
 }
 
-.technology-transparency__card:hover {
-  transform: translateY(calc(-1 * var(--space-1)));
-  box-shadow: var(--shadow-md);
+.cl-page--technology .technology-transparency__card:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--cl-mint) 34%, transparent);
 }
 
-.technology-transparency__icon {
+.cl-page--technology .technology-transparency__icon {
   display: grid;
-  inline-size: var(--space-12);
-  block-size: var(--space-12);
+  width: 3rem;
+  height: 3rem;
   flex: 0 0 auto;
   place-items: center;
-  border-radius: var(--radius-xl);
-  background: var(--brand-soft);
-  color: var(--brand-strong);
+  color: var(--cl-ai-on);
+  background: var(--cl-ai);
+  border-radius: 1rem;
 }
 
-.technology-transparency__copy {
+.cl-page--technology .technology-transparency__copy {
   display: grid;
   flex: 1;
-  gap: var(--space-2);
+  gap: 0.45rem;
 }
 
-.technology-transparency__copy strong {
-  font-size: var(--text-lg);
+.cl-page--technology .technology-transparency__copy strong {
+  color: var(--cl-cream);
+  font-size: 1.1rem;
 }
 
-.technology-transparency__copy > span {
-  color: var(--text-muted);
-  line-height: 1.6;
+.cl-page--technology .technology-transparency__copy > span {
+  color: var(--cl-body);
+  line-height: 1.65;
 }
 
-.technology-transparency__arrow {
+.cl-page--technology .technology-transparency__arrow {
   flex: 0 0 auto;
-  transition: transform var(--dur-fast) var(--ease-out);
+  color: var(--cl-mint);
 }
 
-.technology-transparency__card:hover .technology-transparency__arrow {
-  transform: translateX(var(--space-1));
-}
-
-.technology-page__analyzer {
-  min-block-size: 46rem;
-}
-
-.technology-page__analyzer-loader {
-  min-block-size: 46rem;
-  background: var(--ink-900);
-}
-
-.technology-page__cta {
-  max-inline-size: 1200px;
+.cl-page--technology .technology-page__cta {
+  width: min(100% - 2.5rem, 75rem);
   margin-inline: auto;
-  padding: var(--space-8) var(--space-5);
+  padding-block-start: clamp(2rem, 5vw, 4rem);
 }
 
-@media (max-width: 60rem) {
-  .technology-pipeline__chips {
+.cl-page--technology .technology-page__cta .cl-cta-band {
+  border: 1px solid color-mix(in srgb, var(--cl-cream) 14%, transparent);
+}
+
+.cl-page--technology :is(a, button):focus-visible {
+  outline: 3px solid var(--cl-mint);
+  outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+  .cl-page--technology .technology-pipeline__chips {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+
+  .cl-page--technology .landing-section--dark .landing-analyzer {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
-@media (max-width: 40rem) {
-  .technology-pipeline__inner,
-  .technology-transparency__inner {
-    padding-inline: var(--space-4);
+@media (max-width: 640px) {
+  .cl-page--technology .marketing-page-hero {
+    padding: 3.5rem 1rem;
   }
 
-  .technology-pipeline__chips {
+  .cl-page--technology .technology-pipeline__inner,
+  .cl-page--technology .technology-transparency__inner {
+    width: min(100% - 2rem, 75rem);
+  }
+
+  .cl-page--technology .technology-pipeline__chips {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-2);
+    gap: 0.5rem;
   }
 
-  .technology-pipeline__chip {
-    min-block-size: 4rem;
-    padding-inline: var(--space-2);
-    font-size: var(--text-xs);
+  .cl-page--technology .technology-pipeline__chip {
+    min-height: 4rem;
+    padding-inline: 0.5rem;
+    font-size: 0.75rem;
   }
 
-  .technology-transparency__card {
+  .cl-page--technology .technology-transparency__card {
     align-items: flex-start;
-    padding: var(--space-4);
+    gap: 0.75rem;
   }
 
-  .technology-transparency__icon {
-    inline-size: var(--space-10);
-    block-size: var(--space-10);
+  .cl-page--technology .technology-transparency__icon {
+    width: 2.5rem;
+    height: 2.5rem;
   }
 
-  .technology-page__cta {
-    padding-inline: var(--space-4);
-  }
-
-  .technology-page__analyzer,
-  .technology-page__analyzer-loader {
-    min-block-size: 60rem;
+  .cl-page--technology .technology-page__cta {
+    width: min(100% - 2rem, 75rem);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .technology-pipeline__chip,
-  .technology-transparency__card,
-  .technology-transparency__arrow {
-    transition-duration: 150ms;
+  .cl-page--technology .technology-pipeline__chip,
+  .cl-page--technology .technology-transparency__card,
+  .cl-page--technology .landing-analyzer__chip {
+    transform: none;
+    transition-duration: 0.01ms;
   }
 }

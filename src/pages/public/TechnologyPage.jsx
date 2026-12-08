@@ -1,11 +1,10 @@
 import { lazy, Suspense } from 'react';
 import { Link } from 'react-router-dom';
-import { CTABanner } from '../../components/marketing/Showcase.jsx';
 import { PageHero } from '../../components/marketing/PageHero.jsx';
 import { Reveal } from '../../components/marketing/Reveal.jsx';
 import { Chip } from '../../components/ui/Chip/Chip.jsx';
 import { Icon } from '../../components/ui/Icon/Icon.jsx';
-import { pageScope } from '../../components/glass/GlassComponents.jsx';
+import { CtaBand, pageScope } from '../../components/glass/GlassComponents.jsx';
 import { useI18n } from '../../i18n/I18nContext.jsx';
 import './TechnologyPage.css';
 
@@ -95,14 +94,14 @@ export default function TechnologyPage() {
       </section>
 
       <Reveal className="technology-page__cta">
-        <CTABanner
+        <CtaBand
           eyebrow={t('publicPages.technology.ctaKicker')}
-          headline={t('publicPages.technology.ctaTitle')}
-          body={t('publicPages.technology.ctaBody')}
+          title={t('publicPages.technology.ctaTitle')}
+          description={t('publicPages.technology.ctaBody')}
           primaryLabel={t('publicPages.technology.ctaPrimary')}
-          primaryHref="/citizen/complaints/new"
+          primaryTo="/citizen/complaints/new"
           secondaryLabel={t('publicPages.technology.ctaSecondary')}
-          secondaryHref="/how-it-works"
+          secondaryTo="/how-it-works"
         />
       </Reveal>
     </div>
