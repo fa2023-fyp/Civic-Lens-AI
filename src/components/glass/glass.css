@@ -1,0 +1,362 @@
+.cl-teal .cl-grain,
+.cl-teal.cl-grain {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--cl-teal-900);
+  background-image:
+    radial-gradient(120% 90% at 82% -12%, rgb(79 209 197 / 18%), transparent 62%),
+    radial-gradient(90% 70% at 6% 4%, rgb(79 209 197 / 7%), transparent 65%),
+    linear-gradient(180deg, rgb(10 42 43 / 55%), transparent 75%);
+}
+
+.cl-teal .cl-glass-card {
+  border-radius: var(--cl-radius-card);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: color-mix(in srgb, var(--cl-surface-card) 60%, transparent);
+  box-shadow: var(--cl-ringline), var(--cl-softcard);
+  transition:
+    transform 0.4s var(--cl-ease),
+    background-color 0.4s var(--cl-ease);
+}
+
+.cl-teal .cl-glass-card:hover {
+  transform: translateY(-2px);
+  background-color: color-mix(in srgb, var(--cl-surface-card-raised) 64%, transparent);
+}
+
+.cl-teal .cl-section-header {
+  display: grid;
+  justify-items: start;
+  gap: 0.75rem;
+  max-inline-size: 46rem;
+}
+
+.cl-teal .cl-section-header__eyebrow,
+.cl-teal .cl-cta-band__eyebrow {
+  margin: 0;
+  color: var(--cl-mint);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.cl-teal .cl-section-header__title,
+.cl-teal .cl-cta-band__title {
+  margin: 0;
+  color: var(--cl-cream);
+  font-size: clamp(2rem, 4vw, 3.75rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+}
+
+.cl-teal .cl-section-header__description,
+.cl-teal .cl-cta-band__description {
+  max-inline-size: 62ch;
+  margin: 0;
+  color: var(--cl-body);
+  line-height: 1.7;
+}
+
+.cl-teal .cl-bento-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+.cl-teal .cl-icon-tile {
+  display: inline-grid;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  flex: none;
+  place-items: center;
+  border-radius: 0.875rem;
+  background: rgb(79 209 197 / 14%);
+  color: var(--cl-mint);
+}
+
+.cl-teal .cl-pill,
+.cl-teal .cl-language-tag {
+  display: inline-flex;
+  min-block-size: 1.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  border-radius: var(--cl-radius-pill);
+  padding: 0.25rem 0.625rem;
+  background: color-mix(in srgb, var(--cl-cream) 8%, transparent);
+  color: var(--cl-cream);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.cl-teal .cl-language-tag {
+  font-family: var(--cl-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.cl-teal .cl-stat-cell {
+  display: grid;
+  gap: 0.375rem;
+}
+
+.cl-teal .cl-stat-cell__label,
+.cl-teal .cl-stat-cell__detail {
+  color: var(--cl-meta);
+  font-size: 0.875rem;
+}
+
+.cl-teal .cl-stat-cell__value {
+  color: var(--cl-mint);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  line-height: 1.1;
+}
+
+.cl-teal .cl-ai-badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--cl-radius-pill);
+  padding: 0.25rem 0.625rem;
+  background: var(--cl-ai);
+  color: var(--cl-ai-on);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.cl-teal .cl-confidence-meter {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.cl-teal .cl-confidence-meter__label {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--cl-text);
+  font-size: 0.8125rem;
+}
+
+.cl-teal .cl-confidence-meter__track {
+  block-size: 0.375rem;
+  overflow: hidden;
+  border-radius: var(--cl-radius-pill);
+  background: color-mix(in srgb, var(--cl-cream) 12%, transparent);
+}
+
+.cl-teal .cl-confidence-meter__fill {
+  display: block;
+  inline-size: var(--cl-progress, 0%);
+  block-size: 100%;
+  border-radius: inherit;
+  background: var(--cl-ai);
+}
+
+.cl-teal .cl-status-chip,
+.cl-teal .cl-urgency-chip {
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--cl-radius-pill);
+  padding: 0.2rem 0.55rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.cl-teal .cl-status-chip {
+  background: color-mix(in srgb, var(--cl-success) 18%, transparent);
+  color: var(--cl-cream);
+}
+
+.cl-teal .cl-urgency-chip {
+  background: color-mix(in srgb, var(--cl-warning) 18%, transparent);
+  color: var(--cl-cream);
+}
+
+.cl-teal .cl-skeleton {
+  display: block;
+  min-block-size: 1rem;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--cl-cream) 5%, transparent),
+    color-mix(in srgb, var(--cl-cream) 14%, transparent),
+    color-mix(in srgb, var(--cl-cream) 5%, transparent)
+  );
+  background-size: 200% 100%;
+  animation: cl-shimmer 1.5s linear infinite;
+}
+
+.cl-teal .cl-empty-state {
+  display: grid;
+  justify-items: start;
+  gap: 0.75rem;
+  border-radius: var(--cl-radius-card);
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  background: color-mix(in srgb, var(--cl-surface-card) 56%, transparent);
+  box-shadow: var(--cl-ringline);
+}
+
+.cl-teal .cl-empty-state h3,
+.cl-teal .cl-empty-state p {
+  margin: 0;
+}
+
+.cl-teal .cl-empty-state h3 {
+  color: var(--cl-cream);
+}
+
+.cl-teal .cl-empty-state p {
+  max-inline-size: 60ch;
+  color: var(--cl-body);
+}
+
+.cl-teal .cl-form-panel {
+  border-radius: var(--cl-radius-card);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: var(--cl-surface);
+  color: var(--cl-text);
+  box-shadow: 0 24px 60px -28px rgb(0 0 0 / 28%);
+}
+
+.cl-teal .cl-form-panel:focus-within {
+  outline: 2px solid var(--cl-accent);
+  outline-offset: 3px;
+}
+
+.cl-teal .cl-accordion.ui-accordion {
+  gap: 0.75rem;
+}
+
+.cl-teal .cl-accordion .ui-accordion__item {
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--cl-radius-card);
+  background: color-mix(in srgb, var(--cl-surface-card) 62%, transparent);
+  box-shadow: var(--cl-ringline);
+}
+
+.cl-teal .cl-accordion .ui-accordion__trigger.ui-button {
+  color: var(--cl-cream);
+}
+
+.cl-teal .cl-accordion .ui-accordion__panel-inner {
+  color: var(--cl-body);
+}
+
+.cl-teal .cl-cta-band {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  overflow: hidden;
+  border-radius: var(--cl-radius-card);
+  padding: clamp(2.5rem, 7vw, 5rem) 1.5rem;
+  background-color: var(--cl-teal-950);
+  box-shadow: var(--cl-ringline), var(--cl-dash-shadow);
+  text-align: center;
+}
+
+.cl-teal .cl-cta-band__title {
+  max-inline-size: 18ch;
+}
+
+.cl-teal .cl-cta-band__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-block-start: 0.5rem;
+}
+
+.cl-teal .cl-button {
+  display: inline-flex;
+  min-block-size: 2.875rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  border: 0;
+  border-radius: var(--cl-radius-pill);
+  padding: 0.75rem 1.25rem;
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  transition:
+    transform 0.35s var(--cl-ease),
+    background-color 0.35s var(--cl-ease),
+    box-shadow 0.35s var(--cl-ease);
+}
+
+.cl-teal .cl-button:hover {
+  transform: translateY(-2px);
+}
+
+.cl-teal .cl-button:focus-visible,
+.cl-teal .cl-accordion button:focus-visible {
+  outline: 2px solid var(--cl-mint);
+  outline-offset: 3px;
+}
+
+.cl-teal .cl-button--mint {
+  background: var(--cl-mint);
+  color: var(--cl-teal-950);
+  box-shadow: var(--cl-mint-glow);
+}
+
+.cl-teal .cl-button--mint:hover {
+  background: color-mix(in srgb, var(--cl-mint) 90%, white);
+}
+
+.cl-teal .cl-button--ring {
+  background: color-mix(in srgb, var(--cl-cream) 4%, transparent);
+  box-shadow: var(--cl-ringline);
+  color: var(--cl-cream);
+}
+
+.cl-teal .cl-button--ring:hover {
+  background: color-mix(in srgb, var(--cl-cream) 8%, transparent);
+}
+
+.cl-teal .cl-button__arrow {
+  flex: none;
+}
+
+@keyframes cl-shimmer {
+  to {
+    background-position-x: -200%;
+  }
+}
+
+@media (min-width: 48rem) {
+  .cl-teal .cl-bento-grid--2,
+  .cl-teal .cl-bento-grid--3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .cl-teal .cl-bento-grid--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cl-teal .cl-glass-card,
+  .cl-teal .cl-button {
+    transition-duration: 0.01ms;
+  }
+
+  .cl-teal .cl-glass-card:hover,
+  .cl-teal .cl-button:hover {
+    transform: none;
+  }
+
+  .cl-teal .cl-skeleton {
+    animation: none;
+  }
+}

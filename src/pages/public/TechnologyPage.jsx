@@ -5,6 +5,7 @@ import { PageHero } from '../../components/marketing/PageHero.jsx';
 import { Reveal } from '../../components/marketing/Reveal.jsx';
 import { Chip } from '../../components/ui/Chip/Chip.jsx';
 import { Icon } from '../../components/ui/Icon/Icon.jsx';
+import { pageScope } from '../../components/glass/GlassComponents.jsx';
 import { useI18n } from '../../i18n/I18nContext.jsx';
 import './TechnologyPage.css';
 
@@ -27,7 +28,7 @@ export default function TechnologyPage() {
   const { t } = useI18n();
 
   return (
-    <div className="technology-page">
+    <div className={pageScope('technology-page cl-page--technology')}>
       <PageHero
         breadcrumbsLabel={t('publicPages.breadcrumbs')}
         homeLabel={t('common.navigation.home')}

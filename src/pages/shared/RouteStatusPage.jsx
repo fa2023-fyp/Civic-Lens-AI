@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { pageScope } from '../../components/glass/GlassComponents.jsx';
 import { useDocumentTitle } from '../../hooks/useDocumentTitle.js';
 import { useI18n } from '../../i18n/I18nContext.jsx';
 import './RouteStatusPage.css';
@@ -52,7 +53,10 @@ function RouteStatusPage({ status }) {
   useDocumentTitle(`${title} · ${t('app.name')}`);
 
   return (
-    <section className="route-status" aria-labelledby="route-status-title">
+    <section
+      className={pageScope('route-status cl-page--system')}
+      aria-labelledby="route-status-title"
+    >
       <StatusIcon status={status} title={title} />
       <p className="route-status__code" aria-hidden="true">
         {routeStatusCode(status)}

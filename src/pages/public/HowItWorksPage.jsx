@@ -3,6 +3,7 @@ import { Reveal } from '../../components/marketing/Reveal.jsx';
 import { CTABanner } from '../../components/marketing/Showcase.jsx';
 import { Card } from '../../components/ui/Card/Card.jsx';
 import { Icon } from '../../components/ui/Icon/Icon.jsx';
+import { pageScope } from '../../components/glass/GlassComponents.jsx';
 import { useScrollSpy } from '../../hooks/useScrollSpy.js';
 import { useI18n } from '../../i18n/I18nContext.jsx';
 import './HowItWorksPage.css';
@@ -26,7 +27,7 @@ export default function HowItWorksPage() {
   const activeId = useScrollSpy(sectionIds);
 
   return (
-    <div className="how-it-works-page">
+    <div className={pageScope('how-it-works-page cl-page--how-it-works')}>
       <PageHero
         breadcrumbsLabel={t('publicPages.breadcrumbs')}
         homeLabel={t('common.navigation.home')}

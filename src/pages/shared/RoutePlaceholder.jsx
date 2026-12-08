@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { pageScope } from '../../components/glass/GlassComponents.jsx';
 import { useDocumentTitle } from '../../hooks/useDocumentTitle.js';
 import { useI18n } from '../../i18n/I18nContext.jsx';
 import './RoutePlaceholder.css';
@@ -6,10 +7,17 @@ import './RoutePlaceholder.css';
 export default function RoutePlaceholder({ titleKey, roleKey, priorityKey }) {
   const { t } = useI18n();
   const title = t(titleKey);
+  const isAiTransparency = titleKey === 'routes.pages.aiTransparency';
   useDocumentTitle(`${title} · ${t('app.name')}`);
 
   return (
-    <article className="route-placeholder container">
+    <article
+      className={
+        isAiTransparency
+          ? pageScope('route-placeholder container cl-page--ai-transparency')
+          : 'route-placeholder container'
+      }
+    >
       <p className="eyebrow">{t('routes.placeholderKicker')}</p>
       <h1>{title}</h1>
       <p className="route-placeholder__lead">{t('routes.placeholderBody')}</p>

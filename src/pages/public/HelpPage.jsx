@@ -6,6 +6,7 @@ import { Tabs } from '../../components/ui/Tabs/Tabs.jsx';
 import { SearchInput } from '../../components/ui/SearchInput/SearchInput.jsx';
 import { Card } from '../../components/ui/Card/Card.jsx';
 import { Button } from '../../components/ui/Button/Button.jsx';
+import { pageScope } from '../../components/glass/GlassComponents.jsx';
 import { useI18n } from '../../i18n/I18nContext.jsx';
 import { faqItems } from '../../content/faq.js';
 import { LandingEmergencySection } from './Landing/LandingEmergencySection.jsx';
@@ -44,7 +45,7 @@ export default function HelpPage() {
   }));
 
   return (
-    <div className="help-page">
+    <div className={pageScope('help-page cl-page--help')}>
       <PageHero
         breadcrumbsLabel={t('publicPages.breadcrumbs')}
         homeLabel={t('common.navigation.home')}

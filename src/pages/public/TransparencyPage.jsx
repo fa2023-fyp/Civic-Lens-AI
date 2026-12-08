@@ -3,6 +3,7 @@ import { Reveal } from '../../components/marketing/Reveal.jsx';
 import { Accordion } from '../../components/ui/Accordion/Accordion.jsx';
 import { Badge } from '../../components/ui/Badge/Badge.jsx';
 import { Icon } from '../../components/ui/Icon/Icon.jsx';
+import { pageScope } from '../../components/glass/GlassComponents.jsx';
 import { useI18n } from '../../i18n/I18nContext.jsx';
 import './TransparencyPage.css';
 
@@ -37,7 +38,7 @@ export default function TransparencyPage() {
   }));
 
   return (
-    <div className="transparency-page">
+    <div className={pageScope('transparency-page cl-page--transparency')}>
       <PageHero
         breadcrumbsLabel={t('publicPages.breadcrumbs')}
         homeLabel={t('common.navigation.home')}

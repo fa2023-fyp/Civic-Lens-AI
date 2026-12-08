@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Card } from '../ui/Card/Card.jsx';
+import { pageScope } from '../glass/GlassComponents.jsx';
 import { PreferencesMenu } from './PreferencesMenu.jsx';
 import { useI18n } from '../../i18n/I18nContext.jsx';
 import './AuthLayout.css';
@@ -8,7 +9,7 @@ export function AuthLayout({ children }) {
   const { t } = useI18n();
 
   return (
-    <div className="auth-layout">
+    <div className={pageScope('auth-layout cl-page--auth')}>
       <a className="skip-link" href="#main-content">
         {t('app.skip')}
       </a>

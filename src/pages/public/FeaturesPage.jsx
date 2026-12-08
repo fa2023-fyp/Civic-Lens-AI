@@ -1,6 +1,7 @@
 import { CTABanner } from '../../components/marketing/Showcase.jsx';
 import { PageHero } from '../../components/marketing/PageHero.jsx';
 import { Reveal } from '../../components/marketing/Reveal.jsx';
+import { pageScope } from '../../components/glass/GlassComponents.jsx';
 import { useI18n } from '../../i18n/I18nContext.jsx';
 import { LandingPillarsSection } from './Landing/LandingPillarsSection.jsx';
 import { LandingServicesSection } from './Landing/LandingServicesSection.jsx';
@@ -11,7 +12,7 @@ export default function FeaturesPage() {
   const { t } = useI18n();
 
   return (
-    <div className="features-page">
+    <div className={pageScope('features-page cl-page--features')}>
       <PageHero
         breadcrumbsLabel={t('publicPages.breadcrumbs')}
         homeLabel={t('common.navigation.home')}

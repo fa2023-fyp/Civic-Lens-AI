@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { PageHero } from '../../components/marketing/PageHero.jsx';
 import { Reveal } from '../../components/marketing/Reveal.jsx';
 import { Icon } from '../../components/ui/Icon/Icon.jsx';
+import { pageScope } from '../../components/glass/GlassComponents.jsx';
 import { useI18n } from '../../i18n/I18nContext.jsx';
 import { LandingImageBandSection } from './Landing/LandingImageBandSection.jsx';
 import { LandingRecognitionSection } from './Landing/LandingRecognitionSection.jsx';
@@ -11,7 +12,7 @@ export default function AboutPage() {
   const { t } = useI18n();
 
   return (
-    <div className="about-page">
+    <div className={pageScope('about-page cl-page--about')}>
       <PageHero
         breadcrumbsLabel={t('publicPages.breadcrumbs')}
         homeLabel={t('common.navigation.home')}

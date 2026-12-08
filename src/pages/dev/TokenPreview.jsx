@@ -1,6 +1,7 @@
 import { useI18n } from '../../i18n/I18nContext.jsx';
 import { useTheme } from '../../context/ThemeContext.jsx';
 import { useToast } from '../../components/ui/ToastProvider/ToastProvider.jsx';
+import { pageScope } from '../../components/glass/GlassComponents.jsx';
 import { RevealObserver } from '../../components/layout/RevealObserver.jsx';
 import { AnimatedNumber } from '../../components/ui/AnimatedNumber.jsx';
 import {
@@ -46,7 +47,7 @@ export default function TokenPreview() {
   }
 
   return (
-    <RevealObserver className="token-preview">
+    <RevealObserver className={pageScope('token-preview cl-page--dev-tokens')}>
       <section className="preview-hero section">
         <div className="container">
           <div className="preview-controls cluster">

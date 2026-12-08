@@ -48,6 +48,7 @@ import {
 import { RevealObserver } from '@/components/animations';
 import { useTheme } from '@/hooks/useTheme';
 import { useLanguage } from '@/hooks/useLanguage';
+import { pageScope } from '../../components/glass/GlassComponents.jsx';
 
 function GallerySection({ title, children, subtitle }) {
   return (
@@ -126,7 +127,7 @@ export default function UIGallery() {
   ];
 
   return (
-    <div className="ui-gallery">
+    <div className={pageScope('ui-gallery cl-page--dev-ui')}>
       <header className="ui-gallery__hero">
         <h1>{t('gallery.title')}</h1>
         <p className="ui-gallery__lead">{t('gallery.lead')}</p>

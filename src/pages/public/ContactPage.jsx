@@ -6,6 +6,7 @@ import { Input } from '../../components/ui/Input/Input.jsx';
 import { Select } from '../../components/ui/Select/Select.jsx';
 import { Textarea } from '../../components/ui/Textarea/Textarea.jsx';
 import { useToast } from '../../components/ui/ToastProvider/ToastProvider.jsx';
+import { pageScope } from '../../components/glass/GlassComponents.jsx';
 import { EMERGENCY_NUMBERS } from '../../config/constants.js';
 import { useI18n } from '../../i18n/I18nContext.jsx';
 import './ContactPage.css';
@@ -78,7 +79,7 @@ export default function ContactPage() {
   }
 
   return (
-    <div className="contact-page">
+    <div className={pageScope('contact-page cl-page--contact')}>
       <PageHero
         breadcrumbsLabel={t('publicPages.breadcrumbs')}
         homeLabel={t('common.navigation.home')}

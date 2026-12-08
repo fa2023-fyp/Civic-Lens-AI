@@ -1,0 +1,71 @@
+.cl-teal {
+  --cl-teal-950: #0a2a2b;
+  --cl-teal-900: #0f3d3e;
+  --cl-teal-800: #134847;
+  --cl-teal-700: #1b5a58;
+  --cl-cream: #eef5f0;
+  --cl-body: rgb(238 245 240 / 70%);
+  --cl-meta: rgb(238 245 240 / 60%);
+  --cl-mint: #4fd1c5;
+  --cl-text: var(--cl-cream);
+  --cl-text-muted: var(--cl-body);
+  --cl-text-subtle: var(--cl-meta);
+  --cl-accent: var(--cl-mint);
+  --cl-accent-text: var(--cl-teal-950);
+  --cl-surface: var(--cl-teal-900);
+  --cl-surface-strong: var(--cl-teal-950);
+  --cl-surface-card: var(--cl-teal-800);
+  --cl-surface-card-raised: var(--cl-teal-700);
+  --cl-surface-white: #ffffff;
+  --cl-surface-light: #f7f9f8;
+  --cl-text-dark: #0f172a;
+  --cl-text-dark-muted: #5b6b65;
+  --cl-dark-surface: #0b1210;
+  --cl-dark-panel: #111c18;
+  --cl-dark-text: #f8faf9;
+  --cl-dark-text-muted: #bdc9c3;
+  --cl-emerald: #047857;
+  --cl-emerald-dark: #10b981;
+  --cl-ringline: inset 0 0 0 1px rgb(238 245 240 / 8%);
+  --cl-softcard: 0 1px 0 rgb(238 245 240 / 6%) inset, 0 24px 60px -28px rgb(0 0 0 / 70%);
+  --cl-dash-shadow: 0 40px 90px -40px rgb(0 0 0 / 75%);
+  --cl-mint-glow: 0 10px 30px -10px rgb(79 209 197 / 50%);
+  --cl-radius-card: 1rem;
+  --cl-radius-inner: 0.75rem;
+  --cl-radius-pill: 999px;
+  --cl-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --cl-danger: var(--status-danger);
+  --cl-success: var(--status-success);
+  --cl-warning: var(--status-warning);
+  --cl-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.cl-teal,
+.cl-light,
+.cl-dark {
+  --cl-ai: #4f46e5;
+  --cl-ai-tint: #a5b4fc;
+  --cl-ai-on: #ffffff;
+}
+
+.cl-light {
+  --cl-text: #0f172a;
+  --cl-text-muted: #5b6b65;
+  --cl-text-subtle: #5b6b65;
+  --cl-accent: #047857;
+  --cl-accent-text: #ffffff;
+  --cl-surface: #ffffff;
+  --cl-surface-strong: #f7f9f8;
+  --cl-danger: var(--status-danger);
+}
+
+.cl-dark {
+  --cl-text: #f8faf9;
+  --cl-text-muted: #bdc9c3;
+  --cl-text-subtle: #bdc9c3;
+  --cl-accent: #10b981;
+  --cl-accent-text: #ffffff;
+  --cl-surface: #0b1210;
+  --cl-surface-strong: #111c18;
+  --cl-danger: #fca5a5;
+}
