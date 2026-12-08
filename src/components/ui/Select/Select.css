@@ -23,7 +23,7 @@
 
 .ui-select:focus {
   border-color: var(--brand);
-  box-shadow: 0 0 0 2px rgb(16 185 129 / 30%);
+  box-shadow: 0 0 0 2px var(--cl-control-focus-ring, rgb(16 185 129 / 30%));
 }
 
 .ui-select:disabled {
