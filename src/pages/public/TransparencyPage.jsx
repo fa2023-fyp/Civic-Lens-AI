@@ -1,14 +1,22 @@
-import { PageHero } from '../../components/marketing/PageHero.jsx';
+import { Link } from 'react-router-dom';
 import { Reveal } from '../../components/marketing/Reveal.jsx';
-import { Accordion } from '../../components/ui/Accordion/Accordion.jsx';
-import { Badge } from '../../components/ui/Badge/Badge.jsx';
 import { Icon } from '../../components/ui/Icon/Icon.jsx';
-import { pageScope } from '../../components/glass/GlassComponents.jsx';
+import {
+  CtaBand,
+  GlassAccordion,
+  GlassRingButton,
+  IconTile,
+  MintButton,
+  Pill,
+  pageScope,
+} from '../../components/glass/GlassComponents.jsx';
 import { useI18n } from '../../i18n/I18nContext.jsx';
 import './TransparencyPage.css';
 
 export default function TransparencyPage() {
   const { t } = useI18n();
+  const titleWords = t('publicPages.transparency.title').trim().split(/\s+/);
+  const accentWord = titleWords.pop();
 
   const items = [
     'role',
@@ -39,16 +47,36 @@ export default function TransparencyPage() {
 
   return (
     <div className={pageScope('transparency-page cl-page--transparency')}>
-      <PageHero
-        breadcrumbsLabel={t('publicPages.breadcrumbs')}
-        homeLabel={t('common.navigation.home')}
-        pageLabel={t('publicPages.transparency.title')}
-        kicker={t('publicPages.transparency.kicker')}
-        title={t('publicPages.transparency.title')}
-        lead={t('publicPages.transparency.lead')}
-      />
+      <section className="transparency-hero cl-grain">
+        <div className="transparency-hero__inner">
+          <Reveal className="transparency-hero__content">
+            <nav className="transparency-hero__breadcrumbs" aria-label={t('publicPages.breadcrumbs')}>
+              <Link to="/">{t('common.navigation.home')}</Link>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page">{t('publicPages.transparency.title')}</span>
+            </nav>
+            <p className="transparency-hero__kicker">{t('publicPages.transparency.kicker')}</p>
+            <h1 className="transparency-hero__title">
+              {titleWords.length ? `${titleWords.join(' ')} ` : null}
+              <span>{accentWord}</span>
+            </h1>
+            <p className="transparency-hero__lead">{t('publicPages.transparency.lead')}</p>
+            <div className="transparency-hero__actions">
+              <MintButton to="/citizen/complaints/new">
+                {t('landing.hero.primaryCta')}
+              </MintButton>
+              <GlassRingButton to="/how-it-works">
+                {t('routes.pages.howItWorks')}
+              </GlassRingButton>
+            </div>
+          </Reveal>
+        </div>
+      </section>
 
-      <section className="transparency-decision" aria-labelledby="transparency-decision-title">
+      <section
+        className="transparency-decision cl-grain"
+        aria-labelledby="transparency-decision-title"
+      >
         <div className="transparency-decision__inner">
           <Reveal className="transparency-decision__copy">
             <p>{t('publicPages.transparency.decision.kicker')}</p>
@@ -56,24 +84,27 @@ export default function TransparencyPage() {
             <span>{t('publicPages.transparency.decision.body')}</span>
           </Reveal>
           <Reveal className="transparency-decision__seal" delay={80}>
-            <Icon name="shield-check" size={48} />
+            <IconTile className="transparency-decision__icon">
+              <Icon name="shield-check" size={28} />
+            </IconTile>
           </Reveal>
         </div>
       </section>
 
       <section className="transparency-content" aria-label={t('publicPages.transparency.accordionLabel')}>
         <div className="transparency-content__inner">
-          <Accordion
+          <GlassAccordion
             items={items}
             label={t('publicPages.transparency.accordionLabel')}
             allowMultiple
             defaultOpenIds={['role', 'limitations']}
+            className="transparency-content__accordion"
           />
 
           <Reveal className="transparency-synthetic">
-            <Badge tone="neutral" className="transparency-synthetic__badge">
+            <Pill className="transparency-synthetic__badge">
               {t('publicPages.transparency.synthetic.label')}
-            </Badge>
+            </Pill>
             <div>
               <h2>{t('publicPages.transparency.synthetic.title')}</h2>
               <p>{t('publicPages.transparency.synthetic.body')}</p>
@@ -81,6 +112,18 @@ export default function TransparencyPage() {
           </Reveal>
         </div>
       </section>
+
+      <div className="transparency-cta">
+        <CtaBand
+          eyebrow={t('publicPages.howItWorks.cta.kicker')}
+          title={t('publicPages.howItWorks.cta.title')}
+          description={t('publicPages.howItWorks.cta.body')}
+          primaryLabel={t('routes.pages.howItWorks')}
+          primaryTo="/how-it-works"
+          secondaryLabel={t('landing.hero.primaryCta')}
+          secondaryTo="/citizen/complaints/new"
+        />
+      </div>
     </div>
   );
 }
