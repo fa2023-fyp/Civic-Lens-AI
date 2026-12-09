@@ -5,6 +5,15 @@
 }
 
 .citizen-complaints__header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+  border-block-end: 1px solid rgb(248 250 249 / 10%);
+  padding-block-end: var(--space-4);
+}
+
+.citizen-complaints__header > div {
   display: grid;
   gap: var(--space-1);
 }
@@ -39,9 +48,10 @@
   align-items: center;
   gap: var(--space-3);
   padding: var(--space-3);
-  border: var(--border-width) solid var(--border);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
+  border: 1px solid var(--cl-dash-glass-edge);
+  border-radius: var(--cl-dash-radius-control);
+  background: var(--cl-dash-glass-soft);
+  backdrop-filter: blur(20px) saturate(150%);
 }
 
 .citizen-complaints__filters > * {
@@ -59,6 +69,17 @@
 .citizen-complaints__desktop-table {
   display: none;
   min-inline-size: 0;
+  overflow: hidden;
+  border: 1px solid var(--cl-dash-glass-edge);
+  border-radius: var(--cl-dash-radius-card);
+  background: linear-gradient(
+    180deg,
+    var(--cl-dash-glass-strong-a),
+    var(--cl-dash-glass-strong-b)
+  );
+  box-shadow:
+    inset 0 1px 0 var(--cl-dash-glass-highlight),
+    0 24px 60px -32px var(--cl-dash-shadow);
 }
 
 .citizen-complaints__id-cell {
@@ -84,5 +105,20 @@
   .citizen-complaints__desktop-table {
     display: block;
     min-inline-size: 0;
+  }
+}
+
+@media (max-width: 48rem) {
+  .citizen-complaints__header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .citizen-complaints__header > .ui-button {
+    inline-size: 100%;
+  }
+
+  .citizen-complaints__filters {
+    backdrop-filter: none;
   }
 }

@@ -11,6 +11,8 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: var(--space-3);
+  border-block-end: 1px solid var(--cl-dash-glass-edge);
+  padding-block-end: var(--space-4);
 }
 
 .citizen-notifications__kicker {
@@ -64,11 +66,15 @@
   min-inline-size: 0;
   align-items: flex-start;
   gap: var(--space-3);
-  border: var(--border-width) solid var(--border);
-  border-radius: var(--radius-lg);
+  border: 1px solid var(--cl-dash-glass-edge);
+  border-radius: var(--cl-dash-radius-card);
   padding: var(--space-4);
-  background: var(--surface);
-  color: var(--text);
+  background: linear-gradient(
+    180deg,
+    var(--cl-dash-glass-a),
+    var(--cl-dash-glass-b)
+  );
+  color: var(--cl-dash-text);
   cursor: pointer;
   font: inherit;
   text-align: start;
@@ -76,7 +82,7 @@
 }
 
 .citizen-notifications__item:hover {
-  background: color-mix(in srgb, var(--brand-soft) 8%, var(--surface));
+  background: color-mix(in srgb, var(--cl-dash-accent) 6%, transparent);
 }
 
 .citizen-notifications__item::before {
@@ -96,7 +102,12 @@
 }
 
 .citizen-notifications__item.is-unread {
-  background: color-mix(in srgb, var(--brand-soft) 4%, var(--surface));
+  border-inline-start: 2px solid color-mix(in srgb, var(--cl-dash-accent) 40%, transparent);
+  background: linear-gradient(
+    180deg,
+    var(--cl-dash-glass-strong-a),
+    var(--cl-dash-glass-strong-b)
+  );
 }
 
 .citizen-notifications__icon {
