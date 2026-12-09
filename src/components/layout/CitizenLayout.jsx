@@ -60,7 +60,7 @@ export function CitizenLayout({ children }) {
   const index = activeNavigationIndex(pathname);
 
   return (
-    <div className="citizen-layout">
+    <div className="dashboard-theme citizen-layout">
       <a className="skip-link" href="#main-content">
         {t('app.skip')}
       </a>

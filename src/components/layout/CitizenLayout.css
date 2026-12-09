@@ -1,7 +1,21 @@
 .citizen-layout {
+  --bg: var(--cl-dash-canvas);
+  --surface: var(--cl-dash-panel);
+  --text: var(--cl-dash-text);
+  --text-primary: var(--cl-dash-text);
+  --text-secondary: var(--cl-dash-muted);
+  --text-muted: var(--cl-dash-muted);
+  --border: rgb(248 250 249 / 10%);
+  --hairline: rgb(248 250 249 / 10%);
+  --brand: var(--cl-dash-accent);
+  --brand-strong: var(--cl-dash-accent);
+
   min-block-size: 100vh;
-  background: var(--bg);
+  background: var(--cl-dash-canvas);
   color: var(--text);
+  background-image:
+    radial-gradient(ellipse at 9% 0%, rgb(248 250 249 / 4%), transparent 42rem),
+    radial-gradient(ellipse at 95% 100%, rgb(16 185 129 / 3%), transparent 42rem);
 }
 
 .citizen-layout__topbar {

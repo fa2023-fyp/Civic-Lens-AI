@@ -204,7 +204,7 @@ export function StaffLayout({ children, role }) {
 
   return (
     <div
-      className={`staff-layout${sidebarCollapsed ? ' is-sidebar-collapsed' : ''}${mobileSidebarOpen ? ' is-mobile-sidebar-open' : ''}`}
+      className={`dashboard-theme staff-layout${sidebarCollapsed ? ' is-sidebar-collapsed' : ''}${mobileSidebarOpen ? ' is-mobile-sidebar-open' : ''}`}
     >
       <a className="skip-link" href="#main-content">
         {t('app.skip')}

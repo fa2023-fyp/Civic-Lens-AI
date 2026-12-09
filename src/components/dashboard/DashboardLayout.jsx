@@ -258,7 +258,7 @@ export function DashboardLayout({ children, role }) {
 
   return (
     <div
-      className={`dashboard-layout dashboard-layout--${role}${sidebarOpen ? ' is-menu-open' : ''}${reducedMotion ? ' is-reduced-motion' : ''}`}
+      className={`dashboard-theme dashboard-layout dashboard-layout--${role}${sidebarOpen ? ' is-menu-open' : ''}${reducedMotion ? ' is-reduced-motion' : ''}`}
       ref={rootRef}
     >
       <a className="skip-link" href="#main-content">
