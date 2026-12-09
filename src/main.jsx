@@ -7,6 +7,7 @@ import './styles/utilities.css';
 import './styles/animations.css';
 import './styles/rtl.css';
 import './styles/print.css';
+import './styles/civic-lens-theme.css';
 
 createRoot(document.getElementById('root')).render(
   <React.StrictMode>

@@ -69,3 +69,30 @@
   --cl-surface-strong: #111c18;
   --cl-danger: #fca5a5;
 }
+
+.dashboard-theme,
+[data-theme='dark'] {
+  --cl-dash-canvas: #0b1210;
+  --cl-dash-panel: #111c18;
+  --cl-dash-text: #f8faf9;
+  --cl-dash-muted: #bdc9c3;
+  --cl-dash-accent: #10b981;
+  --cl-dash-accent-text: #ffffff;
+  --cl-dash-ai: #4f46e5;
+  --cl-dash-ai-tint: #a5b4fc;
+  --cl-dash-glass-edge: rgb(248 250 249 / 10%);
+  --cl-dash-glass-highlight: rgb(248 250 249 / 14%);
+  --cl-dash-glass-strong-a: rgb(248 250 249 / 14%);
+  --cl-dash-glass-strong-b: rgb(248 250 249 / 2%);
+  --cl-dash-glass-a: rgb(248 250 249 / 9%);
+  --cl-dash-glass-b: rgb(248 250 249 / 2%);
+  --cl-dash-glass-soft: rgb(248 250 249 / 3.5%);
+  --cl-dash-row-hover: rgb(248 250 249 / 2.5%);
+  --cl-dash-shadow: rgb(0 0 0 / 32%);
+  --cl-dash-radius-card: 1.25rem;
+  --cl-dash-radius-control: 0.75rem;
+  --cl-dash-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --cl-dash-dur-fast: 120ms;
+  --cl-dash-dur-base: 200ms;
+  --cl-dash-dur-slow: 400ms;
+}
