@@ -10,6 +10,8 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: var(--space-3);
+  border-block-end: 1px solid var(--cl-dash-glass-edge);
+  padding-block-end: var(--space-4);
 }
 
 .review-queue__kicker {
@@ -94,9 +96,16 @@
 
 .review-queue__table-wrap {
   overflow-x: auto;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-3);
-  background: var(--surface);
+  border: 1px solid var(--cl-dash-glass-edge);
+  border-radius: var(--cl-dash-radius-card);
+  background: linear-gradient(
+    180deg,
+    var(--cl-dash-glass-strong-a),
+    var(--cl-dash-glass-strong-b)
+  );
+  box-shadow:
+    inset 0 1px 0 var(--cl-dash-glass-highlight),
+    0 24px 60px -32px var(--cl-dash-shadow);
 }
 
 .review-queue__table {
@@ -188,9 +197,14 @@
   display: grid;
   gap: var(--space-4);
   padding: var(--space-4);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-3);
-  background: var(--surface);
+  border: 1px solid var(--cl-dash-glass-edge);
+  border-radius: var(--cl-dash-radius-card);
+  background: linear-gradient(
+    180deg,
+    var(--cl-dash-glass-a),
+    var(--cl-dash-glass-b)
+  );
+  box-shadow: inset 0 1px 0 var(--cl-dash-glass-highlight);
 }
 
 .review-queue__side-title {

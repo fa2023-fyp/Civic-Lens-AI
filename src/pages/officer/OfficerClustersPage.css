@@ -10,6 +10,8 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: var(--space-3);
+  border-block-end: 1px solid var(--cl-dash-glass-edge);
+  padding-block-end: var(--space-4);
 }
 
 .officer-clusters__kicker {
@@ -44,9 +46,9 @@
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-3);
   padding: var(--space-3);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-2);
-  background: var(--surface);
+  border: 1px solid var(--cl-dash-glass-edge);
+  border-radius: var(--cl-dash-radius-control);
+  background: var(--cl-dash-glass-soft);
 }
 
 .officer-clusters__grid {
@@ -68,9 +70,16 @@
 
 .officer-clusters__table-wrap {
   overflow-x: auto;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-3);
-  background: var(--surface);
+  border: 1px solid var(--cl-dash-glass-edge);
+  border-radius: var(--cl-dash-radius-card);
+  background: linear-gradient(
+    180deg,
+    var(--cl-dash-glass-strong-a),
+    var(--cl-dash-glass-strong-b)
+  );
+  box-shadow:
+    inset 0 1px 0 var(--cl-dash-glass-highlight),
+    0 24px 60px -32px var(--cl-dash-shadow);
 }
 
 .officer-clusters__table {

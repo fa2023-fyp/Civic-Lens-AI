@@ -7,6 +7,8 @@
 .officer-dashboard__header {
   display: grid;
   gap: var(--space-1);
+  border-block-end: 1px solid var(--cl-dash-glass-edge);
+  padding-block-end: var(--space-4);
 }
 
 .officer-dashboard__kicker {
@@ -37,7 +39,7 @@
   align-items: center;
   gap: var(--space-3);
   padding-block-end: var(--space-3);
-  border-block-end: 1px solid var(--border);
+  border-block-end: 1px solid var(--cl-dash-glass-edge);
 }
 
 .officer-dashboard__kpi {
@@ -45,6 +47,10 @@
   flex-direction: column;
   gap: var(--space-1);
   min-inline-size: 0;
+  border: 1px solid var(--cl-dash-glass-edge);
+  border-radius: var(--cl-dash-radius-control);
+  padding: var(--space-3);
+  background: var(--cl-dash-glass-soft);
 }
 
 .officer-dashboard__kpi-label {
@@ -76,6 +82,10 @@
 .officer-dashboard__filters {
   display: grid;
   gap: var(--space-3);
+  border: 1px solid var(--cl-dash-glass-edge);
+  border-radius: var(--cl-dash-radius-control);
+  padding: var(--space-3);
+  background: var(--cl-dash-glass-soft);
 }
 
 .officer-dashboard__toolbar-row {
@@ -134,6 +144,17 @@
 
 .officer-dashboard__desktop-table {
   display: none;
+  overflow: hidden;
+  border: 1px solid var(--cl-dash-glass-edge);
+  border-radius: var(--cl-dash-radius-card);
+  background: linear-gradient(
+    180deg,
+    var(--cl-dash-glass-strong-a),
+    var(--cl-dash-glass-strong-b)
+  );
+  box-shadow:
+    inset 0 1px 0 var(--cl-dash-glass-highlight),
+    0 24px 60px -32px var(--cl-dash-shadow);
 }
 
 /* Overdue row indicator in DataTable */
