@@ -315,7 +315,7 @@
 .cl-teal .cl-button--ring {
   background: color-mix(in srgb, var(--cl-cream) 4%, transparent);
   box-shadow: var(--cl-ringline);
-  color: var(--cl-cream);
+  color: var(--cl-cream) !important;
 }
 
 .cl-teal .cl-button--ring:hover {

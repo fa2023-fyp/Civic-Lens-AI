@@ -45,13 +45,11 @@ export function PillNav({
   const { pathname } = useLocation();
   const generatedId = useId();
   const rootRef = useRef(null);
-  const logoMarkRef = useRef(null);
   const mobileMenuRef = useRef(null);
   const itemRefs = useRef([]);
   const circleRefs = useRef([]);
   const tlRefs = useRef([]);
   const activeTweenRefs = useRef([]);
-  const logoTweenRef = useRef(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(
     () => typeof window !== 'undefined' && window.matchMedia(reducedMotionQuery).matches,
@@ -114,23 +112,13 @@ export function PillNav({
         );
       }
 
-      if (!reducedMotion && logoMarkRef.current) {
-        logoTweenRef.current = gsap.to(logoMarkRef.current, {
-          rotation: 360,
-          duration: 0.65,
-          ease: 'power2.out',
-          paused: true,
-        });
-      }
     }, root);
 
     return () => {
       tlRefs.current.forEach((timeline) => timeline?.kill());
       activeTweenRefs.current.forEach((tween) => tween?.kill());
-      logoTweenRef.current?.kill();
       tlRefs.current = [];
       activeTweenRefs.current = [];
-      logoTweenRef.current = null;
       context.revert();
     };
   }, [reducedMotion]);
@@ -222,10 +210,8 @@ export function PillNav({
               className="pill-nav__brand pill-nav__entrance"
               to={logoHref}
               aria-label={logoLabel}
-              onMouseEnter={() => logoTweenRef.current?.restart()}
-              onFocus={() => logoTweenRef.current?.restart()}
             >
-              <span className="pill-nav__brand-mark" ref={logoMarkRef} aria-hidden="true">
+              <span className="pill-nav__brand-mark" aria-hidden="true">
                 {logo}
               </span>
             </Link>
@@ -291,6 +277,7 @@ export function PillNav({
 const styles = `
 .pill-nav {
   --cl-teal-950: #0a2a2b;
+  --cl-teal-900: #0f3d3e;
   --cl-cream: #eef5f0;
   --cl-body: rgb(238 245 240 / 70%);
   --cl-meta: rgb(238 245 240 / 60%);
@@ -327,7 +314,7 @@ const styles = `
   border: 1px solid var(--hairline);
   border-radius: var(--radius-pill);
   padding: 0.375rem 0.5rem 0.375rem 1rem;
-  background: var(--cl-teal-950);
+  background: var(--cl-teal-900);
   backdrop-filter: blur(12px);
 }
 .pill-nav__brand-links { display: flex; min-inline-size: 0; align-items: center; gap: 1rem; }

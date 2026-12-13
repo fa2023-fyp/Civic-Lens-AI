@@ -10,8 +10,8 @@ import {
   pageScope,
 } from '../../components/glass/GlassComponents.jsx';
 import { Icon } from '../../components/ui/Icon/Icon.jsx';
-import { useScrollSpy } from '../../hooks/useScrollSpy.js';
 import { useI18n } from '../../i18n/I18nContext.jsx';
+import { WorkflowCoverflow } from './WorkflowCoverflow.jsx';
 import './HowItWorksPage.css';
 
 const stages = [
@@ -48,8 +48,6 @@ const roleDetails = {
 
 export default function HowItWorksPage() {
   const { t } = useI18n();
-  const sectionIds = stages.map((id) => `how-stage-${id}`);
-  const activeId = useScrollSpy(sectionIds);
   const titleWords = t('publicPages.howItWorks.title').trim().split(/\s+/);
   const accentWord = titleWords.pop();
 
@@ -115,29 +113,7 @@ export default function HowItWorksPage() {
           <blockquote dir="auto">{t('publicPages.howItWorks.exampleText')}</blockquote>
         </GlassCard>
 
-        <BentoGrid columns={3} className="cl-how-pipeline__grid">
-          {stages.map((id, index) => (
-            <Reveal key={id} delay={(index % 3) * 60} className="cl-how-stage-reveal">
-              <GlassCard
-                as="article"
-                id={`how-stage-${id}`}
-                className={`cl-how-stage${activeId === `how-stage-${id}` ? ' is-active' : ''}${aiStages.has(id) ? ' cl-how-stage--ai' : ''}`}
-              >
-                <div className="cl-how-stage__topline">
-                  <span className="cl-how-stage__number" aria-hidden="true">
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
-                </div>
-                <h3>{t(`publicPages.howItWorks.stages.${id}.title`)}</h3>
-                <p>{t(`publicPages.howItWorks.stages.${id}.body`)}</p>
-                <div className="cl-how-stage__output">
-                  <span>{t('publicPages.howItWorks.exampleLabel')}</span>
-                  <strong>{t(`publicPages.howItWorks.stages.${id}.output`)}</strong>
-                </div>
-              </GlassCard>
-            </Reveal>
-          ))}
-        </BentoGrid>
+        <WorkflowCoverflow stepIds={stages} aiStepIds={aiStages} />
       </section>
 
       <section

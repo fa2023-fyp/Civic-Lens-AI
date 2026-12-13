@@ -25,6 +25,7 @@ import {
   Waves,
   Zap,
 } from 'lucide-react';
+import { useI18n } from '../../../i18n/I18nContext.jsx';
 import './LandingPage.css';
 
 const romanComplaint =
@@ -100,13 +101,18 @@ function PillLink({ children, to, secondary = false, icon: Icon = ArrowRight, ..
 }
 
 function ConfidenceMeter({ value = 91 }) {
+  const { t } = useI18n();
+
   return (
     <div className="cl-confidence">
       <div className="cl-confidence__meta">
-        <span>AI-suggested</span>
+        <span>{t('landing.home.aiSuggested')}</span>
         <span className="cl-mono">{value}%</span>
       </div>
-      <div className="cl-confidence__track" aria-label={`${value}% AI confidence`}>
+      <div
+        className="cl-confidence__track"
+        aria-label={t('landing.home.aiConfidence', { value })}
+      >
         <span style={{ '--confidence': `${value}%` }} />
       </div>
     </div>
@@ -114,6 +120,7 @@ function ConfidenceMeter({ value = 91 }) {
 }
 
 function useDemoCountdown() {
+  const { t } = useI18n();
   const [minutesLeft, setMinutesLeft] = useState(4 * 60 + 12);
 
   useEffect(() => {
@@ -125,21 +132,26 @@ function useDemoCountdown() {
 
   const hours = Math.floor(minutesLeft / 60);
   const minutes = minutesLeft % 60;
-  return `SLA ${String(hours).padStart(2, '0')}h ${String(minutes).padStart(2, '0')}m`;
+  return t('landing.home.slaCountdown', {
+    hours: String(hours).padStart(2, '0'),
+    minutes: String(minutes).padStart(2, '0'),
+  });
 }
 
 function IntelligenceChart() {
+  const { t } = useI18n();
+
   return (
     <div className="cl-chart">
       <div className="cl-chart__heading">
-        <span>Related complaints in this area</span>
+        <span>{t('landing.home.relatedComplaints')}</span>
         <span className="cl-chart__trend">+8</span>
       </div>
       <svg
         className="cl-chart__svg"
         viewBox="0 0 360 70"
         role="img"
-        aria-label="Demo chart showing related complaint activity over time"
+        aria-label={t('landing.home.chartAriaLabel')}
       >
         <defs>
           <linearGradient id="cl-chart-fill" x1="0" x2="0" y1="0" y2="1">
@@ -161,6 +173,7 @@ function IntelligenceChart() {
 }
 
 function ComplaintIntelligenceMock() {
+  const { t } = useI18n();
   const [languageView, setLanguageView] = useState('roman');
   const [ready, setReady] = useState(false);
   const [override, setOverride] = useState(false);
@@ -191,25 +204,32 @@ function ComplaintIntelligenceMock() {
             <Inbox size={18} aria-hidden="true" />
           </span>
           <div className="cl-mock__identity">
-            <strong>Incoming complaint</strong>
+            <strong>{t('landing.home.incomingComplaint')}</strong>
             <span className="cl-mono">CL-2026-04817 · Model Town</span>
           </div>
-          <span className="cl-live"><i /> Live demo</span>
+          <span className="cl-live"><i /> {t('landing.home.liveDemo')}</span>
         </header>
 
         <div className="cl-mock__body">
           {!ready ? (
-            <div className="cl-mock__skeleton" aria-label="Loading demo complaint">
+            <div className="cl-mock__skeleton" aria-label={t('landing.home.loadingDemo')}>
               <span />
               <span />
               <span />
             </div>
           ) : (
             <>
-              <section className="cl-mock__original" aria-label="Original complaint">
+              <section
+                className="cl-mock__original"
+                aria-label={t('landing.home.originalComplaint')}
+              >
                 <div className="cl-mock__original-head">
-                  <span className="cl-language-tag">ROMAN URDU</span>
-                  <div className="cl-language-switch" role="group" aria-label="Complaint language">
+                  <span className="cl-language-tag">{t('landing.home.romanUrdu')}</span>
+                  <div
+                    className="cl-language-switch"
+                    role="group"
+                    aria-label={t('landing.home.complaintLanguage')}
+                  >
                     {['roman', 'urdu', 'english'].map((view) => (
                       <button
                         key={view}
@@ -217,7 +237,11 @@ function ComplaintIntelligenceMock() {
                         aria-pressed={languageView === view}
                         onClick={() => setLanguageView(view)}
                       >
-                        {view === 'roman' ? 'Roman' : view === 'urdu' ? 'اردو' : 'English'}
+                        {view === 'roman'
+                          ? t('landing.home.roman')
+                          : view === 'urdu'
+                            ? t('landing.home.urdu')
+                            : t('landing.home.english')}
                       </button>
                     ))}
                   </div>
@@ -227,19 +251,27 @@ function ComplaintIntelligenceMock() {
                 </p>
               </section>
 
-              <div className="cl-mock__fields" aria-label="Extracted complaint details">
-                <span>Sewer overflow</span>
-                <span>3 days</span>
-                <span>Model Town Block C</span>
+              <div
+                className="cl-mock__fields"
+                aria-label={t('landing.home.extractedDetails')}
+              >
+                <span>{t('landing.home.sewerOverflow')}</span>
+                <span>{t('landing.home.threeDays')}</span>
+                <span>{t('landing.home.modelTown')}</span>
               </div>
 
-              <section className="cl-recommendation" aria-label="AI recommendation">
+              <section
+                className="cl-recommendation"
+                aria-label={t('landing.home.aiRecommendation')}
+              >
                 <div className="cl-recommendation__top">
                   <div className="cl-recommendation__department">
-                    <span className="cl-urgency">High</span>
+                    <span className="cl-urgency">{t('landing.home.high')}</span>
                     <div>
-                      <span className="cl-recommendation__label">Recommended department</span>
-                      <strong>Municipal Sewerage Department</strong>
+                      <span className="cl-recommendation__label">
+                        {t('landing.home.recommendedDepartment')}
+                      </span>
+                      <strong>{t('landing.home.sewerageDepartment')}</strong>
                     </div>
                   </div>
                   <button
@@ -248,62 +280,73 @@ function ComplaintIntelligenceMock() {
                     aria-pressed={override}
                     onClick={() => setOverride((current) => !current)}
                   >
-                    {override ? 'Override noted' : 'Override'}
+                    {override
+                      ? t('landing.home.overrideNoted')
+                      : t('landing.home.override')}
                   </button>
                 </div>
                 <ConfidenceMeter />
                 <p className="cl-recommendation__reason">
-                  Possible public-health risk from a prolonged issue.
-                  {override ? ' Human review can change this recommendation.' : ''}
+                  {t('landing.home.recommendationReason')}
+                  {override ? ` ${t('landing.home.humanReviewCanChange')}` : ''}
                 </p>
               </section>
 
               <div className="cl-mock__bottom">
                 <span className="cl-sla"><Clock3 size={15} aria-hidden="true" />{sla}</span>
-                <span className="cl-demo-note">Illustrative demo data</span>
+                <span className="cl-demo-note">{t('landing.home.illustrativeDemoData')}</span>
               </div>
               <IntelligenceChart />
             </>
           )}
         </div>
       </article>
-      <div className="cl-floating-id" aria-label="Example complaint routed to Sewerage Department">
+      <div
+        className="cl-floating-id"
+        aria-label={t('landing.home.routedAriaLabel')}
+      >
         <div><span className="cl-floating-id__mark">C</span><span>CivicLens AI</span></div>
         <strong className="cl-mono">CL-2026-04817</strong>
-        <span className="cl-floating-id__routed"><i /> ROUTED · Sewerage Dept</span>
+        <span className="cl-floating-id__routed">
+          <i /> {t('landing.home.routed')}
+        </span>
       </div>
     </div>
   );
 }
 
 function HeroSection() {
+  const { t } = useI18n();
+
   return (
     <section className="cl-hero cl-grain">
       <div className="cl-container cl-hero__grid">
         <Reveal className="cl-hero__copy">
-          <span className="cl-new-pill"><b>NEW</b> Understands Urdu, Roman Urdu and English</span>
+          <span className="cl-new-pill">
+            <b>{t('landing.home.new')}</b> {t('landing.home.newPill')}
+          </span>
           <h1>
-            Citizen complaints,
+            {t('landing.home.heroLineOne')}
             <br />
-            understood in
+            {t('landing.home.heroLineTwo')}
             <br />
-            any <span>language.</span>
+            {t('landing.home.heroLineThree')} <span>{t('landing.home.heroAccent')}</span>
           </h1>
-          <p className="cl-hero__lead">
-            CivicLens AI reads informal, multilingual complaints, extracts what matters,
-            recommends urgency and the right department, groups related issues and keeps every
-            decision accountable.
-          </p>
+          <p className="cl-hero__lead">{t('landing.home.heroLead')}</p>
           <div className="cl-hero__actions">
-            <PillLink to="/citizen/complaints/new">Submit a Complaint</PillLink>
+            <PillLink to="/citizen/complaints/new">
+              {t('landing.home.submitComplaint')}
+            </PillLink>
             <PillLink to="/how-it-works" secondary icon={CirclePlay}>
-              See how it works
+              {t('landing.home.seeHowItWorks')}
             </PillLink>
           </div>
           <ul className="cl-trust-row">
-            <li><Languages size={17} /> English, اردو, Roman Urdu</li>
-            <li><ShieldCheck size={17} /> Human-in-the-loop AI</li>
-            <li className="cl-trust-row__desktop"><BadgeCheck size={17} /> Every AI decision audited</li>
+            <li><Languages size={17} /> {t('landing.home.languages')}</li>
+            <li><ShieldCheck size={17} /> {t('landing.home.humanInLoop')}</li>
+            <li className="cl-trust-row__desktop">
+              <BadgeCheck size={17} /> {t('landing.home.everyDecisionAudited')}
+            </li>
           </ul>
         </Reveal>
         <Reveal className="cl-hero__visual" delay={0.08}>
@@ -315,25 +358,30 @@ function HeroSection() {
 }
 
 const serviceAreas = [
-  { icon: Trash2, label: 'Sanitation and Waste' },
-  { icon: Waves, label: 'Sewerage and Drainage' },
-  { icon: Droplets, label: 'Water Supply' },
-  { icon: Zap, label: 'Electricity and Street Lighting' },
-  { icon: Route, label: 'Roads and Traffic' },
-  { icon: TreePine, label: 'Parks and Public Safety', className: 'cl-service-chip--last' },
+  { icon: Trash2, labelKey: 'sanitation' },
+  { icon: Waves, labelKey: 'sewerage' },
+  { icon: Droplets, labelKey: 'water' },
+  { icon: Zap, labelKey: 'electricity' },
+  { icon: Route, labelKey: 'roads' },
+  { icon: TreePine, labelKey: 'parks', className: 'cl-service-chip--last' },
 ];
 
 function ServiceAreasStrip() {
+  const { t } = useI18n();
+
   return (
-    <section className="cl-service-strip" aria-label="Civic service areas">
+    <section
+      className="cl-service-strip"
+      aria-label={t('landing.home.civicServiceAreas')}
+    >
       <div className="cl-container">
         <div className="cl-service-strip__rule" />
-        <p>Built for everyday civic services</p>
+        <p>{t('landing.home.builtForServices')}</p>
         <ul>
-          {serviceAreas.map(({ icon: Icon, label, className = '' }) => (
-            <li className={className} key={label}>
+          {serviceAreas.map(({ icon: Icon, labelKey, className = '' }) => (
+            <li className={className} key={labelKey}>
               <Icon size={19} strokeWidth={1.8} aria-hidden="true" />
-              <span>{label}</span>
+              <span>{t(`landing.home.service.${labelKey}`)}</span>
             </li>
           ))}
         </ul>
@@ -353,11 +401,16 @@ function FeatureHeading({ eyebrow, title, children }) {
 }
 
 function FeatureBento() {
+  const { t } = useI18n();
+
   return (
     <section className="cl-section cl-container" id="features">
       <Reveal>
-        <FeatureHeading eyebrow="More than a complaint box" title="From a messy message to a resolved case.">
-          A clearer workflow for understanding, routing and reviewing the issues people report.
+        <FeatureHeading
+          eyebrow={t('landing.home.featureEyebrow')}
+          title={t('landing.home.featureTitle')}
+        >
+          {t('landing.home.featureLead')}
         </FeatureHeading>
       </Reveal>
       <div className="cl-bento">
@@ -365,18 +418,18 @@ function FeatureBento() {
           <div className="cl-feature-card__heading">
             <span className="cl-icon-tile"><Languages size={23} /></span>
             <div>
-              <h3>Understands how citizens actually write</h3>
-              <p>Informal language becomes structured information for review.</p>
+              <h3>{t('landing.home.understandsTitle')}</h3>
+              <p>{t('landing.home.understandsBody')}</p>
             </div>
           </div>
           <div className="cl-language-flow">
             <blockquote dir="auto">{romanComplaint}</blockquote>
             <ArrowRight className="cl-language-flow__arrow" size={23} aria-hidden="true" />
             <dl>
-              <div><dt>Language</dt><dd>Roman Urdu</dd></div>
-              <div><dt>Category</dt><dd>Sewerage</dd></div>
-              <div><dt>Issue</dt><dd>Sewer overflow</dd></div>
-              <div><dt>Duration</dt><dd>3 days</dd></div>
+              <div><dt>{t('landing.home.languageLabel')}</dt><dd>{t('landing.home.romanUrdu')}</dd></div>
+              <div><dt>{t('landing.home.categoryLabel')}</dt><dd>{t('landing.home.sewerage')}</dd></div>
+              <div><dt>{t('landing.home.issueLabel')}</dt><dd>{t('landing.home.sewerOverflow')}</dd></div>
+              <div><dt>{t('landing.home.durationLabel')}</dt><dd>{t('landing.home.threeDays')}</dd></div>
             </dl>
           </div>
         </Reveal>
@@ -384,26 +437,27 @@ function FeatureBento() {
         <Reveal className="cl-feature-card">
           <div className="cl-feature-card__heading">
             <span className="cl-icon-tile"><Layers3 size={22} /></span>
-            <div><h3>Related complaints, grouped</h3></div>
+            <div><h3>{t('landing.home.relatedGrouped')}</h3></div>
           </div>
           <div className="cl-cluster">
             <div className="cl-cluster__dots" aria-hidden="true">
               {Array.from({ length: 19 }, (_, index) => <i key={index} />)}
             </div>
-            <strong><span>8</span> related complaints</strong>
+            <strong><span>8</span> {t('landing.home.relatedCount')}</strong>
           </div>
-          <p className="cl-feature-caption">Similar wording or not, same issue.</p>
+          <p className="cl-feature-caption">{t('landing.home.relatedCaption')}</p>
         </Reveal>
 
         <Reveal className="cl-feature-card">
           <div className="cl-feature-card__heading">
             <span className="cl-icon-tile"><Gauge size={22} /></span>
-            <div><h3>Urgency, with the reason</h3></div>
+            <div><h3>{t('landing.home.urgencyReasonTitle')}</h3></div>
           </div>
           <div className="cl-urgency-row">
-            <span>Urgency</span><span className="cl-urgency">High</span>
+            <span>{t('landing.home.urgencyLabel')}</span>
+            <span className="cl-urgency">{t('landing.home.high')}</span>
           </div>
-          <p className="cl-urgency-reason">Possible public-health risk, prolonged issue.</p>
+          <p className="cl-urgency-reason">{t('landing.home.urgencyReason')}</p>
           <ConfidenceMeter />
         </Reveal>
 
@@ -411,15 +465,15 @@ function FeatureBento() {
           <div className="cl-feature-card__heading">
             <span className="cl-icon-tile"><ShieldCheck size={22} /></span>
             <div>
-              <h3>Accountability from filing to fix</h3>
-              <p>People stay in control at each step of the process.</p>
+              <h3>{t('landing.home.accountabilityTitle')}</h3>
+              <p>{t('landing.home.accountabilityBody')}</p>
             </div>
           </div>
           <ul className="cl-accountability-list">
-            <li><Clock3 size={18} /> SLA monitoring</li>
-            <li><ArrowUpRight size={18} /> Auto-escalation</li>
-            <li><Check size={18} /> Citizen verification</li>
-            <li><Shield size={18} /> AI audit trail</li>
+            <li><Clock3 size={18} /> {t('landing.home.slaMonitoring')}</li>
+            <li><ArrowUpRight size={18} /> {t('landing.home.autoEscalation')}</li>
+            <li><Check size={18} /> {t('landing.home.citizenVerification')}</li>
+            <li><Shield size={18} /> {t('landing.home.aiAuditTrail')}</li>
           </ul>
         </Reveal>
       </div>
@@ -428,37 +482,45 @@ function FeatureBento() {
 }
 
 const overviewStats = [
-  { value: '3+1', label: 'English, Urdu, Roman Urdu and mixed language' },
-  { value: '10', label: 'Stages from Understand to Audit' },
-  { value: '4', label: 'Role dashboards: Citizen, Officer, Supervisor, Administrator' },
-  { value: '100%', label: 'AI decisions logged for review', accent: true },
+  { value: '3+1', labelKey: 'languages' },
+  { value: '10', labelKey: 'stages' },
+  { value: '4', labelKey: 'dashboards' },
+  { value: '100%', labelKey: 'decisions', accent: true },
 ];
 
 function GlanceBand() {
+  const { t } = useI18n();
+
   return (
     <section className="cl-glance cl-grain">
       <div className="cl-container">
         <Reveal className="cl-glance__grid">
           <div className="cl-glance__intro">
-            <p className="cl-eyebrow">At a glance</p>
-            <h2>Built around one workflow.</h2>
-            <p>From the first description to the final human review, each step stays visible.</p>
-            <PillLink to="/features" secondary>Explore the platform</PillLink>
+            <p className="cl-eyebrow">{t('landing.home.atAGlance')}</p>
+            <h2>{t('landing.home.workflowTitle')}</h2>
+            <p>{t('landing.home.workflowLead')}</p>
+            <PillLink to="/features" secondary>
+              {t('landing.home.explorePlatform')}
+            </PillLink>
           </div>
           <div className="cl-stat-grid">
-            {overviewStats.map(({ value, label, accent }) => (
-              <div className="cl-stat-cell" key={label}>
+            {overviewStats.map(({ value, labelKey, accent }) => (
+              <div className="cl-stat-cell" key={labelKey}>
                 <strong className={accent ? 'is-accent' : ''}>{value}</strong>
-                <span>{label}</span>
+                <span>{t(`landing.home.stat.${labelKey}`)}</span>
               </div>
             ))}
           </div>
         </Reveal>
         <figure className="cl-principle-quote">
-          <blockquote><span aria-hidden="true">“</span> AI recommends. People decide. <span aria-hidden="true">”</span></blockquote>
+          <blockquote>
+            <span aria-hidden="true">“</span>
+            {' '}{t('landing.home.principleQuote')}{' '}
+            <span aria-hidden="true">”</span>
+          </blockquote>
           <figcaption>
             <span className="cl-check-chip"><Check size={14} /></span>
-            The human-in-the-loop principle behind CivicLens AI
+            {t('landing.home.principleCaption')}
           </figcaption>
         </figure>
       </div>
@@ -467,45 +529,44 @@ function GlanceBand() {
 }
 
 const principles = [
-  { icon: ShieldCheck, title: 'Human-in-the-loop', body: 'Low confidence goes to review' },
-  { icon: Sparkles, title: 'Explainable AI', body: 'Reasons shown with every suggestion' },
-  { icon: FileSearch, title: 'Audit trail', body: 'Decisions and overrides logged' },
-  { icon: LockKeyhole, title: 'Role-based access', body: 'Four dashboards, four permission sets' },
+  { icon: ShieldCheck, key: 'humanInLoop' },
+  { icon: Sparkles, key: 'explainable' },
+  { icon: FileSearch, key: 'audit' },
+  { icon: LockKeyhole, key: 'access' },
 ];
 
 function TrustSection() {
+  const { t } = useI18n();
+
   return (
     <section className="cl-section cl-container cl-trust">
       <Reveal className="cl-trust__copy">
-        <p className="cl-eyebrow">Trust and oversight</p>
-        <h2>Transparent by design, reviewed by people.</h2>
-        <p>
-          Low-confidence cases can be sent to a human review queue. AI suggestions are there to
-          support people, not replace their judgement.
-        </p>
+        <p className="cl-eyebrow">{t('landing.home.trustEyebrow')}</p>
+        <h2>{t('landing.home.trustTitle')}</h2>
+        <p>{t('landing.home.trustLead')}</p>
         <ul className="cl-trust-list">
-          <li><LockKeyhole size={19} /> Role-based access for citizens, officers, supervisors and administrators</li>
-          <li><EyeOff size={19} /> Location and citizen data minimized on public and aggregate views</li>
-          <li><FileSearch size={19} /> Every AI decision and override recorded in an audit trail</li>
+          <li><LockKeyhole size={19} /> {t('landing.home.roleBasedAccess')}</li>
+          <li><EyeOff size={19} /> {t('landing.home.dataMinimized')}</li>
+          <li><FileSearch size={19} /> {t('landing.home.auditRecorded')}</li>
         </ul>
       </Reveal>
       <Reveal className="cl-principles-card" delay={0.06}>
         <div className="cl-principles-card__head">
-          <h3>Design principles</h3>
-          <span><Check size={14} /> Human override on</span>
+          <h3>{t('landing.home.designPrinciples')}</h3>
+          <span><Check size={14} /> {t('landing.home.humanOverrideOn')}</span>
         </div>
         <div className="cl-principle-grid">
-          {principles.map(({ icon: Icon, title, body }) => (
-            <div className="cl-principle-tile" key={title}>
+          {principles.map(({ icon: Icon, key }) => (
+            <div className="cl-principle-tile" key={key}>
               <span className="cl-icon-tile"><Icon size={19} /></span>
-              <strong>{title}</strong>
-              <span>{body}</span>
+              <strong>{t(`landing.home.principle.${key}.title`)}</strong>
+              <span>{t(`landing.home.principle.${key}.body`)}</span>
             </div>
           ))}
         </div>
         <Link className="cl-principles-link" to="/how-it-works">
           <span className="cl-icon-tile"><FileSearch size={19} /></span>
-          <strong>How CivicLens AI works</strong>
+          <strong>{t('landing.home.howItWorks')}</strong>
           <ArrowRight size={18} aria-hidden="true" />
         </Link>
       </Reveal>
@@ -514,19 +575,27 @@ function TrustSection() {
 }
 
 function FinalCta() {
+  const { t } = useI18n();
+
   return (
     <section className="cl-final-cta cl-grain">
       <div className="cl-final-cta__orb" aria-hidden="true" />
       <Reveal className="cl-final-cta__inner">
-        <span className="cl-final-cta__pill"><MessageSquare size={16} /> Describe it in your own words</span>
-        <h2>Report it once.<br />Track it until it&apos;s fixed.</h2>
-        <p>Share what happened. CivicLens AI helps organize the details for accountable follow-up.</p>
+        <span className="cl-final-cta__pill">
+          <MessageSquare size={16} /> {t('landing.home.describeInWords')}
+        </span>
+        <h2>{t('landing.home.finalTitle')}<br />{t('landing.home.finalSubtitle')}</h2>
+        <p>{t('landing.home.finalLead')}</p>
         <div className="cl-final-cta__actions">
-          <PillLink to="/citizen/complaints/new">Submit a Complaint</PillLink>
-          <PillLink to="/citizen/complaints" secondary>Track a Complaint</PillLink>
+          <PillLink to="/citizen/complaints/new">
+            {t('landing.home.submitComplaint')}
+          </PillLink>
+          <PillLink to="/citizen/complaints" secondary>
+            {t('landing.home.trackComplaint')}
+          </PillLink>
         </div>
         <p className="cl-prototype-note">
-          CivicLens AI is an academic prototype and is not an official government portal.
+          {t('landing.home.prototypeNote')}
         </p>
       </Reveal>
     </section>

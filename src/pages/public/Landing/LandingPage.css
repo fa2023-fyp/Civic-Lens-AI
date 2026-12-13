@@ -29,6 +29,12 @@
 
 .cl-landing h1,
 .cl-landing h2,
+.cl-landing h3 {
+  color: var(--cl-cream);
+}
+
+.cl-landing h1,
+.cl-landing h2,
 .cl-landing h3,
 .cl-landing p,
 .cl-landing blockquote,
