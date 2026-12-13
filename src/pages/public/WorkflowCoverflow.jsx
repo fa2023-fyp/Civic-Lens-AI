@@ -176,10 +176,7 @@ export function WorkflowCoverflow({ stepIds, aiStepIds }) {
     [],
   );
 
-  const goToStep = useCallback(
-    (index) => setActive(clamp(index, length)),
-    [length],
-  );
+  const goToStep = useCallback((index) => setActive(clamp(index, length)), [length]);
 
   const handleStageKeyDown = useCallback(
     (event) => {
@@ -231,8 +228,8 @@ export function WorkflowCoverflow({ stepIds, aiStepIds }) {
       y: event.clientY,
       scrollLeft: stage.scrollLeft,
       dragging: false,
+      captured: false,
     };
-    stage.setPointerCapture?.(event.pointerId);
   }, []);
 
   const handlePointerMove = useCallback(
@@ -244,6 +241,10 @@ export function WorkflowCoverflow({ stepIds, aiStepIds }) {
       const dy = event.clientY - start.y;
       if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) {
         start.dragging = true;
+        if (!start.captured) {
+          stage.setPointerCapture?.(event.pointerId);
+          start.captured = true;
+        }
       }
       if (flatMode && start.dragging) {
         stage.scrollLeft = start.scrollLeft - dx;
@@ -258,7 +259,9 @@ export function WorkflowCoverflow({ stepIds, aiStepIds }) {
       const stage = stageRef.current;
       pointerStartRef.current = null;
       if (!start || !stage) return;
-      stage.releasePointerCapture?.(event.pointerId);
+      if (start.captured) {
+        stage.releasePointerCapture?.(event.pointerId);
+      }
       const dx = event.clientX - start.x;
       const dy = event.clientY - start.y;
       if (Math.abs(dx) < 40 || Math.abs(dx) <= Math.abs(dy)) return;
